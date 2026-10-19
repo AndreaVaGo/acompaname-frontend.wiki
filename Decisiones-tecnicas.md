@@ -1,0 +1,46 @@
+[🏠 Inicio](https://github.com/AndreaVaGo/acompaname-frontend/tree/main/Home) · Decisiones técnicas
+
+# 🧩 Decisiones técnicas
+
+📄 Documento completo con el proceso y los problemas encontrados: [docs/decisiones-tecnicas.pdf](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/decisiones-tecnicas.pdf)
+
+🎨 **BEM + variables CSS globales.** Se adoptó esta convención de nomenclatura (<mark>bloque__elemento--modificador</mark>) junto con variables centralizadas en <mark>:root</mark> para los colores, radios de borde, sombras y espaciados. Esto evita repetir valores sueltos por todo el proyecto y facilita que un cambio de diseño (por ejemplo, el color de acento) se propague automáticamente a todas las vistas sin tener que editarlas una a una.
+
+🧭 **Componente <mark>NavBar</mark> compartido.** Para no repetir la navegación en cada vista, se refactorizó en un único componente incluido en <mark>App.vue</mark>. Muestra distintos enlaces según el rol del usuario (Familia ve "Buscar", Cuidador no), y a los visitantes sin sesión les ofrece "Iniciar sesión" y "Registrarme", que se ocultan en las propias pantallas de login y registro.
+
+🔌 **Repository Pattern para el consumo de la API.** Cada entidad tiene su propio repositorio (<mark>UsuarioRepository</mark>, <mark>SolicitudRepository</mark>, etc.) que extiende de una clase base (<mark>Repository.js</mark>) con los métodos genéricos <mark>get</mark>/<mark>post</mark>/<mark>put</mark>/<mark>delete</mark>. Esta clase base añade automáticamente las cabeceras de autenticación (Basic Auth, leyendo las credenciales guardadas en <mark>sessionStorage</mark> tras el login), de forma que las vistas nunca gestionan la autenticación directamente, solo llaman a métodos de negocio como <mark>getMiPerfil()</mark> o <mark>getMisSolicitudes()</mark>. Este patrón también simplifica el testing: los componentes se testean mockeando únicamente el repositorio correspondiente (<mark>vi.spyOn(Repository.prototype, "metodo")</mark>), sin necesidad de levantar el backend real durante los tests.
+
+🍍 **Estado de sesión con Pinia.** El store <mark>useAuthStore</mark> guarda <mark>id</mark>, <mark>email</mark>, <mark>rol</mark> y <mark>credenciales</mark> del usuario autenticado (persistidos en <mark>sessionStorage</mark> para sobrevivir recargas de página), con acciones <mark>login()</mark> y <mark>logout()</mark>. Esto permite que cualquier vista consulte el rol o los datos del usuario activo — por ejemplo, para mostrar u ocultar el botón "Solicitar servicio" en el perfil de un cuidador según si quien lo visualiza es una familia o otro cuidador.
+
+🃏 **Componente <mark>SolicitudCard</mark> reutilizable.** La tarjeta que muestra una solicitud (familia/cuidador, tipo de cuidado, fecha, notas y estado) se repetía casi de forma idéntica en las vistas de "Solicitudes recibidas" y "Solicitudes enviadas", con la única diferencia de mostrar o no los botones de Aceptar/Rechazar. Se refactorizó en un componente único que recibe esos datos por _props_, evitando duplicar el HTML y el CSS en dos archivos.
+
+✅ **Validación de formularios.** Los formularios de Login, Registro, Solicitud de servicio y Valoración comprueban que los campos obligatorios no estén vacíos antes de enviar la petición, mostrando un mensaje de error visible en caso contrario. Además, cada llamada a la API está envuelta en <mark>try/catch</mark> para mostrar un mensaje de error legible si el backend responde con un fallo, en lugar de dejar la interfaz colgada o en blanco.
+
+⚡ **Vistas interactivas.** Varias vistas incluyen lógica funcional más allá de la maqueta visual: el cambio de estado de una solicitud (Aceptar/Rechazar) actualiza la interfaz al instante gracias a <mark>ref()</mark>, el selector de rol en el registro usa _class binding_ dinámico (<mark>:class</mark>), y el selector de estrellas en la valoración es completamente interactivo.
+
+🔎 **Filtros de búsqueda en el navegador.** La lista de cuidadores se carga una vez y los filtros (ciudad, tipo de cuidado, sexo, servicios, disponibilidad, vehículo y valoración mínima) se aplican con una propiedad <mark>computed</mark>. Así la lista se actualiza al instante y sin pedir nada más al servidor, algo razonable con el volumen de datos de este proyecto.
+
+📅 **Filtro por fechas con ayuda del backend.** Saber si un cuidador está libre depende de las solicitudes de todas las familias, y eso solo lo sabe el servidor. Por eso, al elegir las fechas, un <mark>watch</mark> llama a <mark>GET /solicitudes/cuidadores-ocupados</mark> y guarda los ids de los cuidadores ocupados; la propiedad <mark>computed</mark> de los filtros los oculta. Si la fecha de fin es anterior a la de inicio se avisa sin llamar al servidor, y si la llamada falla se muestra un mensaje en vez de dejar la lista rota.
+
+🗂️ **Catálogo de cuidados en un solo archivo.** <mark>catalogoCuidados.js</mark> guarda cada servicio con su código (lo que se guarda en la base de datos) y su nombre (lo que se ve en pantalla). Lo usan el perfil del cuidador y el formulario de solicitud, y así no se repiten las listas ni los textos.
+
+⭐ **Reseñas del cuidador desde un endpoint público.** El perfil público de un cuidador carga sus valoraciones con <mark>GET /valoraciones/cuidador/{id}</mark> y las muestra en una ventana. El listado general de valoraciones (<mark>GET /valoraciones</mark>) solo devuelve las del usuario con sesión, porque el filtrado se hace en el backend y no en el frontend.
+
+⚖️ **Pie de página y páginas legales.** Un componente <mark>AppFooter</mark> compartido enlaza el aviso legal y la política de privacidad desde todas las pantallas, como se espera de una web real.
+
+🧹 **Refactorizar sin cambiar el comportamiento.** Después de la entrega se renombraron las carpetas de las vistas al inglés (<mark>family</mark>, <mark>caregiver</mark>, <mark>common</mark>) y se amplió el conjunto de tests. Cada paso se hizo en su propia rama y su propio commit, y los tests siguen en verde.
+
+📱 **Diseño responsive con media queries.** Todas las vistas incluyen ajustes para pantallas móviles (principalmente en el punto de corte de 768px), transformando disposiciones en columnas (grid, flex en fila) a disposiciones apiladas verticales, y reduciendo espaciados para aprovechar mejor el espacio disponible.
+
+# 🔄 Metodología de trabajo
+
+El desarrollo siguió un enfoque iterativo: primero se construyó la estructura HTML de cada vista con datos de ejemplo, después se aplicaron los estilos comparando visualmente con el prototipo de diseño, posteriormente se refactorizó el CSS a BEM con variables globales, y finalmente se sustituyeron los datos de ejemplo por llamadas reales a la API REST a través del Repository Pattern, una vez que el backend estuvo disponible.
+
+La gestión del proyecto se organizó en **JIRA** (proyecto <mark>ACOM</mark>) con 8 épicas, 19 historias de usuario redactadas con criterios de aceptación en formato Gherkin (Given/When/Then), 105 tareas técnicas y 5 sprints entre agosto y octubre de 2026. El control de versiones se llevó con commits descriptivos en inglés, agrupados por unidad funcional (una vista, un bloque de responsive, un refactor concreto, un archivo de test).
+
+🔗 Tablero de JIRA: https://saludosalamanecer-1780468848301.atlassian.net/jira/software/projects/ACOM/boards/34/timeline?rangeMode=MONTHS
+
+![Cronograma de JIRA](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/jira/jira-cronograma.png?raw=true)
+
+---
+[🏠 Volver al índice](Home)
