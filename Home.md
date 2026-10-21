@@ -8,14 +8,14 @@ Este repositorio contiene la **aplicación web** del proyecto, desarrollada con 
 
 Proyecto final del bootcamp de Desarrollo Web Full Stack (850h) en **Factoría F5 — Digital Academy**.
 
-![Vue](https://img.shields.io/badge/Vue-3-42b883) ![Vite](https://img.shields.io/badge/Vite-8-646CFF) ![Pinia](https://img.shields.io/badge/Pinia-estado-yellow) ![Vitest](https://img.shields.io/badge/tests-338-success) ![Responsive](https://img.shields.io/badge/responsive-768px-blue)
+![Vue](https://img.shields.io/badge/Vue-3-42b883) ![Vite](https://img.shields.io/badge/Vite-8-646CFF) ![Pinia](https://img.shields.io/badge/Pinia-estado-yellow) ![Vitest](https://img.shields.io/badge/tests-470-success) ![Responsive](https://img.shields.io/badge/responsive-768px-blue)
 
 ---
 
 ## 📚 Índice de la wiki
 
-- **[Instalación y uso](Instalacion-y-uso)** — cómo arrancar el frontend y herramientas usadas
-- **[Estructura y pantallas](Estructura-y-pantallas)** — carpetas del proyecto y rutas de cada pantalla
+- **[Instalación y uso](Instalacion-y-uso)** — cómo arrancar el frontend, entrar como administrador y herramientas usadas
+- **[Estructura y pantallas](Estructura-y-pantallas)** — carpetas del proyecto, rutas de cada pantalla y el panel de administración
 - **[Decisiones técnicas](Decisiones-tecnicas)** — decisiones técnicas y forma de trabajar
 - **[Diseño y capturas](Diseno-y-capturas)** — bocetos, mockups y capturas de la app
 - **[Diagramas técnicos](Diagramas-tecnicos)** — arquitectura, navegación, casos de uso, secuencias, ER y clases
@@ -40,6 +40,12 @@ Los **cuidadores** pueden:
 - 🧑‍⚕️ Registrarse y gestionar su perfil profesional
 - 📥 Recibir solicitudes y aceptarlas o rechazarlas
 - 👤 Editar sus datos de contacto y cambiar la contraseña
+
+El **administrador** tiene su propio panel (<mark>/admin</mark>), donde puede:
+- 📊 Ver un resumen de la actividad: familias, cuidadores, solicitudes, ingresos y valoración media, con gráficos y avisos
+- 🚫 Bloquear y desbloquear cuentas de usuario
+- 🗑️ Eliminar valoraciones inadecuadas
+- 📋 Consultar las solicitudes y filtrarlas por estado
 
 Cualquier visitante puede consultar el **aviso legal** y la **política de privacidad** desde el pie de página.
 
