@@ -6,7 +6,7 @@
 
 🎨 **BEM + variables CSS globales.** Se adoptó esta convención de nomenclatura (<mark>bloque__elemento--modificador</mark>) junto con variables centralizadas en <mark>:root</mark> para los colores, radios de borde, sombras y espaciados. Esto evita repetir valores sueltos por todo el proyecto y facilita que un cambio de diseño (por ejemplo, el color de acento) se propague automáticamente a todas las vistas sin tener que editarlas una a una.
 
-🧭 **Componente <mark>NavBar</mark> compartido.** Para no repetir la navegación en cada vista, se refactorizó en un único componente incluido en <mark>App.vue</mark>. Muestra distintos enlaces según el rol del usuario (Familia ve "Buscar", Cuidador no), y a los visitantes sin sesión les ofrece "Iniciar sesión" y "Registrarme", que se ocultan en las propias pantallas de login y registro.
+🧭 **Componente <mark>NavBar</mark> compartido.** Para no repetir la navegación en cada vista, se refactorizó en un único componente incluido en <mark>App.vue</mark>. Muestra distintos enlaces según el rol del usuario (Familia ve "Buscar", Cuidador no, y el Administrador solo ve "Panel", "Cambiar contraseña" y "Cerrar sesión"), y a los visitantes sin sesión les ofrece "Iniciar sesión" y "Registrarme", que se ocultan en las propias pantallas de login y registro.
 
 🔌 **Repository Pattern para el consumo de la API.** Cada entidad tiene su propio repositorio (<mark>UsuarioRepository</mark>, <mark>SolicitudRepository</mark>, etc.) que extiende de una clase base (<mark>Repository.js</mark>) con los métodos genéricos <mark>get</mark>/<mark>post</mark>/<mark>put</mark>/<mark>delete</mark>. Esta clase base añade automáticamente las cabeceras de autenticación (Basic Auth, leyendo las credenciales guardadas en <mark>sessionStorage</mark> tras el login), de forma que las vistas nunca gestionan la autenticación directamente, solo llaman a métodos de negocio como <mark>getMiPerfil()</mark> o <mark>getMisSolicitudes()</mark>. Este patrón también simplifica el testing: los componentes se testean mockeando únicamente el repositorio correspondiente (<mark>vi.spyOn(Repository.prototype, "metodo")</mark>), sin necesidad de levantar el backend real durante los tests.
 
@@ -31,6 +31,24 @@
 🧹 **Refactorizar sin cambiar el comportamiento.** Después de la entrega se renombraron las carpetas de las vistas al inglés (<mark>family</mark>, <mark>caregiver</mark>, <mark>common</mark>) y se amplió el conjunto de tests. Cada paso se hizo en su propia rama y su propio commit, y los tests siguen en verde.
 
 📱 **Diseño responsive con media queries.** Todas las vistas incluyen ajustes para pantallas móviles (principalmente en el punto de corte de 768px), transformando disposiciones en columnas (grid, flex en fila) a disposiciones apiladas verticales, y reduciendo espaciados para aprovechar mejor el espacio disponible.
+
+## 🛡 Decisiones del panel de administración
+
+🧱 **Un componente por bloque del panel.** En vez de una vista gigante, <mark>AdminView</mark> reparte los datos por _props_ a ocho componentes pequeños (<mark>AdminAvisos</mark>, <mark>AdminTarjetas</mark>, <mark>AdminBarras</mark>, <mark>AdminPagos</mark>, <mark>AdminCuidadores</mark>, <mark>AdminValoraciones</mark>, <mark>AdminUsuarios</mark> y <mark>AdminSolicitudes</mark>) que avisan con eventos. Solo la vista habla con la API, así cada componente es fácil de probar con datos de ejemplo.
+
+📊 **Gráficos hechos con CSS, sin librerías.** Las barras son bloques con un ancho en porcentaje. Así no se añade ninguna dependencia nueva y el panel carga igual de rápido.
+
+🗑️ **Confirmación en la propia fila al eliminar una valoración.** En vez de una ventana emergente del navegador (que bloquea la página y es difícil de probar), el botón Eliminar cambia a la pregunta «¿Eliminar esta valoración?» con los botones «Sí, eliminar» y «Cancelar» en la misma fila.
+
+🔄 **Recargar solo lo que cambia.** Al bloquear a un usuario solo se vuelve a pedir la lista de usuarios; al borrar una valoración se recargan sus listas, la nota de los cuidadores y las estadísticas, porque la media cambia.
+
+📱 **Tablas que se convierten en tarjetas en móvil.** Con un atributo <mark>data-label</mark> en cada celda y CSS (<mark>td::before</mark>), la misma tabla se ve como tarjetas por debajo de 640 px, sin duplicar el contenido en el HTML. Antes se probó que la tabla se deslizara hacia los lados, pero el botón Bloquear quedaba fuera de la pantalla.
+
+🔒 **El administrador no puede bloquearse a sí mismo, ni en el backend ni en el frontend.** En su propia fila no hay botón, solo «Tú». El servidor lo rechaza además con <mark>403</mark> por si alguien llama a la API directamente.
+
+🙈 **El menú del administrador es más corto.** Solo tiene Panel, Cambiar contraseña y Cerrar sesión: no lleva «Mi perfil» ni «Editar mis datos», para que el email del administrador (que se crea desde el backend) no se pueda cambiar desde la web.
+
+💶 **Utilidades pequeñas y probadas.** <mark>formatearEuros</mark> (1.234,50 €) y <mark>mensajeDeError</mark> (el mensaje del servidor o uno por defecto) evitan repetir ese código en cada componente y tienen sus propios tests.
 
 # 🔄 Metodología de trabajo
 
