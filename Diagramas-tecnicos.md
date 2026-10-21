@@ -23,6 +23,7 @@ flowchart TD
         SolCui[SolicitudesCuidadorView]
         EditPerfil[EditarPerfilView]
         Cuenta[MiPerfil / EditarDatos / CambiarPassword]
+        Admin[AdminView + 8 componentes del panel]
     end
 
     subgraph STATE["🗂️ Estado global (Pinia)"]
@@ -37,6 +38,7 @@ flowchart TD
         SolicitudRepo[SolicitudRepository]
         PagoRepo[PagoRepository]
         ValoracionRepo[ValoracionRepository]
+        AdminRepo[AdminRepository]
     end
 
     subgraph API["☁️ Backend API"]
@@ -63,6 +65,8 @@ flowchart TD
     SolCui --> SolicitudRepo
     EditPerfil --> CuidadorRepo
     Cuenta --> UsuarioRepo
+    Admin --> AdminRepo
+    Admin --> AuthStore
 
     AuthRepo --> AuthStore
     AuthStore --> UI
@@ -74,15 +78,16 @@ flowchart TD
     SolicitudRepo --> Spring
     PagoRepo --> Spring
     ValoracionRepo --> Spring
+    AdminRepo --> Spring
 
     classDef ui fill:#fff0eb,stroke:#e8734a,stroke-width:2px,color:#333;
     classDef state fill:#eaf4ff,stroke:#3a7bd5,stroke-width:2px,color:#333;
     classDef repo fill:#eafbea,stroke:#2ecc71,stroke-width:2px,color:#333;
     classDef api fill:#f5eaff,stroke:#8e44ad,stroke-width:2px,color:#333;
 
-    class Login,Register,Buscar,Perfil,Solicitar,SolFam,Checkout,Valorar,Historial,SolCui,EditPerfil,Cuenta ui;
+    class Login,Register,Buscar,Perfil,Solicitar,SolFam,Checkout,Valorar,Historial,SolCui,EditPerfil,Cuenta,Admin ui;
     class AuthStore state;
-    class AuthRepo,RoleRepo,UsuarioRepo,CuidadorRepo,SolicitudRepo,PagoRepo,ValoracionRepo repo;
+    class AuthRepo,RoleRepo,UsuarioRepo,CuidadorRepo,SolicitudRepo,PagoRepo,ValoracionRepo,AdminRepo repo;
     class Spring api;
 ```
 
@@ -100,6 +105,7 @@ flowchart LR
     Login -- "no tiene cuenta" --> Register
     Register --> Login
     Login -- "autenticado" --> Nav[NavBar]
+    Login -- "administrador" --> Admin[AdminView /admin]
 
     Nav -- "Familia" --> Buscar[BuscarView]
     Nav -- "Familia" --> SolFam[SolicitudesFamiliaView]
@@ -124,7 +130,7 @@ flowchart LR
 
     class Start,Landing,Login,Register entry;
     class Nav nav;
-    class Buscar,SolFam,SolCui,EditPerfil,Historial,Cuenta,Perfil,Solicitar,Confirm,Checkout,Valorar view;
+    class Buscar,SolFam,SolCui,EditPerfil,Historial,Cuenta,Perfil,Solicitar,Confirm,Checkout,Valorar,Admin view;
 ```
 
 ## Casos de uso
@@ -220,6 +226,36 @@ flowchart LR
     U10 -.->|extend| U5
 ```
 
+**<ins>Administrador</ins>**
+
+```mermaid
+flowchart LR
+    A([Administrador])
+    subgraph SIS[Acompáñame]
+        direction TB
+        U1([Iniciar sesión])
+        U2([Cerrar sesión])
+        U3([Cambiar contraseña])
+        U4([Ver el resumen de actividad y los avisos])
+        U5([Ver los cuidadores mejor valorados])
+        U6([Ver las últimas valoraciones])
+        U7([Eliminar una valoración inadecuada])
+        U8([Ver los usuarios])
+        U9([Bloquear o desbloquear una cuenta])
+        U10([Ver las solicitudes y filtrarlas por estado])
+    end
+    A --- U1
+    A --- U2
+    A --- U3
+    A --- U4
+    A --- U5
+    A --- U6
+    A --- U8
+    A --- U10
+    U7 -.->|extend| U6
+    U9 -.->|extend| U8
+```
+
 ## Secuencia: registro y login
 
 ```mermaid
@@ -245,8 +281,13 @@ sequenceDiagram
     C-->>F: 201 Created
     U->>F: Inicia sesión
     F->>C: GET /api/v1/login (cabecera Basic Auth)
-    C-->>F: 200 OK {id, email, rol}
-    F->>F: Pinia guarda la sesión en sessionStorage
+    alt Contraseña incorrecta o cuenta bloqueada
+        C-->>F: 401 Unauthorized
+        F->>F: Muestra "Email o contraseña incorrectos, o tu cuenta está bloqueada."
+    else Credenciales válidas y cuenta activa
+        C-->>F: 200 OK {id, email, rol}
+        F->>F: Pinia guarda la sesión en sessionStorage
+    end
 ```
 
 ## Secuencia: solicitar un servicio
@@ -299,6 +340,47 @@ sequenceDiagram
     Fam->>F: Ya completado, deja una valoración
     F->>A: POST /api/v1/valoraciones {puntuacion, comentario}
     A->>D: INSERT valoraciones
+```
+
+## Secuencia: el administrador usa el panel
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Adm as Administrador
+    participant V as AdminView
+    participant R as AdminRepository
+    participant A as API REST (/api/v1/admin)
+
+    Adm->>V: Entra en /admin (el router comprueba el rol ADMIN)
+    V->>R: getEstadisticas(), getAvisos(), getMejoresCuidadores(), getUltimasValoraciones(), getUsuarios() y getSolicitudes()
+    R->>A: GET /admin/estadisticas, /avisos, /cuidadores/mejor-valorados, /valoraciones/ultimas, /usuarios y /solicitudes
+    A-->>V: Datos del panel
+    V->>V: Reparte los datos por props a los 8 componentes
+
+    Adm->>V: Pulsa Bloquear en un usuario
+    V->>R: cambiarActivo(id, false)
+    R->>A: PATCH /admin/usuarios/{id}/activo {activo: false}
+    alt Funciona
+        A-->>V: 200 OK
+        V->>R: getUsuarios()
+        V->>V: Muestra "Usuario bloqueado." y la fila como Bloqueado
+    else Falla
+        A-->>V: Error
+        V->>V: Muestra el mensaje de error del servidor
+    end
+
+    Adm->>V: Pulsa Eliminar en una valoración y confirma "Sí, eliminar"
+    V->>R: borrarValoracion(id)
+    R->>A: DELETE /admin/valoraciones/{id}
+    A-->>V: 204 No Content
+    V->>R: Vuelve a pedir valoraciones, cuidadores y estadísticas
+    V->>V: Muestra "Valoración eliminada."
+
+    Adm->>V: Elige un estado en el filtro de solicitudes
+    V->>R: getSolicitudes(estado)
+    R->>A: GET /admin/solicitudes?estado=PENDIENTE
+    A-->>V: Solicitudes filtradas
 ```
 
 ## Diagrama Entidad-Relación
@@ -358,6 +440,7 @@ erDiagram
         String email
         String telefono
         String password
+        boolean activo
     }
     VALORACION {
         Long id PK
@@ -419,6 +502,7 @@ classDiagram
         -String email
         -String telefono
         -String password
+        -boolean activo
         -Set~RoleEntity~ roles
     }
     class ValoracionEntity {
