@@ -46,7 +46,7 @@ Proceso de diseño: **bocetos → wireframes → mockups → prototipo**, pensad
 
 # 📸 Screenshots
 
-Capturas de la aplicación en funcionamiento (vista de escritorio, salvo la última).
+Capturas de la aplicación en funcionamiento (vista de escritorio, salvo las que indican «móvil»).
 
 **<ins>Landing</ins>**
 ![landing](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/landing.png?raw=true)
@@ -66,8 +66,14 @@ Capturas de la aplicación en funcionamiento (vista de escritorio, salvo la últ
 **<ins>Solicitudes recibidas (cuidador)</ins>**
 ![solicitudes-cuidador](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/solicitudes-cuidador.png?raw=true)
 
+**<ins>Panel de administración (escritorio)</ins>**
+![admin-escritorio](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/admin-escritorio.png?raw=true)
+
 **<ins>Registro en vista móvil (responsive, 768px)</ins>**
 ![registro-movil](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/registro-movil.png?raw=true)
+
+**<ins>Panel de administración en vista móvil (las tablas se convierten en tarjetas)</ins>**
+![admin-movil](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/admin-movil.png?raw=true)
 
 ---
 [🏠 Volver al índice](Home)
