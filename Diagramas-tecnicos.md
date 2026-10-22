@@ -179,6 +179,7 @@ flowchart LR
         U11([Valorar al cuidador])
         U12([Editar mis datos de contacto])
         U13([Cambiar contraseña])
+        U14([Ver el aviso de solicitudes aceptadas sin pagar])
     end
     F --- U1
     F --- U2
@@ -189,6 +190,7 @@ flowchart LR
     F --- U10
     F --- U12
     F --- U13
+    F --- U14
     U3 -.->|include| U4
     U5 -.->|include| U6
     U7 -.->|include| U5
@@ -213,6 +215,7 @@ flowchart LR
         U8([Editar mis datos de contacto])
         U9([Cambiar contraseña])
         U10([Marcar servicio como completado])
+        U11([Ver el aviso de solicitudes pendientes])
     end
     C --- U1
     C --- U2
@@ -221,6 +224,7 @@ flowchart LR
     C --- U7
     C --- U8
     C --- U9
+    C --- U11
     U3 -.->|include| U4
     U6 -.->|extend| U5
     U10 -.->|extend| U5
@@ -433,6 +437,8 @@ erDiagram
         Long cuidador_id FK
         String necesidades
         String direccion
+        LocalDateTime fechaCreacion
+        LocalDateTime fechaAceptacion
     }
     USUARIO {
         Long id PK
@@ -495,6 +501,8 @@ classDiagram
         -PerfilCuidadorEntity cuidador
         -String necesidades
         -String direccion
+        -LocalDateTime fechaCreacion
+        -LocalDateTime fechaAceptacion
     }
     class UsuarioEntity {
         -Long id
