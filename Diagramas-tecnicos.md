@@ -118,7 +118,7 @@ flowchart LR
     Perfil --> Solicitar[SolicitarServicioView]
     Solicitar --> Confirm[ConfirmacionView]
     Confirm --> SolFam
-    SolFam -- "solicitud aceptada" --> Checkout[CheckoutView]
+    SolFam -- "solicitud completada" --> Checkout[CheckoutView]
     Checkout --> SolFam
     SolFam -- "servicio completado" --> Valorar[ValorarView]
     Historial --> Valorar
@@ -174,12 +174,12 @@ flowchart LR
         U6([Ver reseñas del cuidador])
         U7([Solicitar servicio])
         U8([Ver mis solicitudes])
-        U9([Pagar solicitud aceptada])
+        U9([Pagar solicitud completada])
         U10([Ver historial])
         U11([Valorar al cuidador])
         U12([Editar mis datos de contacto])
         U13([Cambiar contraseña])
-        U14([Ver el aviso de solicitudes aceptadas sin pagar])
+        U14([Ver el aviso de solicitudes completadas sin pagar])
     end
     F --- U1
     F --- U2
@@ -328,18 +328,18 @@ sequenceDiagram
         S-->>F: 409 Conflict
     else Sin solapamiento
         S->>D: UPDATE estado = ACEPTADA
-        S->>D: INSERT pagos (PENDIENTE, tarifa del cuidador)
-        S-->>F: 200 OK (la dirección ya se muestra)
+        S-->>F: 200 OK (la dirección ya se muestra; todavía no hay pago)
     end
-
-    Fam->>F: Ve la solicitud ACEPTADA y pulsa "Pagar"
-    F->>A: PATCH /api/v1/pagos/{id}/pagar
-    A->>D: UPDATE pagos COMPLETADO (solo la familia y solo si está PENDIENTE)
 
     Cui->>F: Tras el servicio, lo marca como completado
     F->>A: PATCH /api/v1/solicitudes/{id}/estado {COMPLETADA}
     A->>S: cambiarEstado(id, COMPLETADA)
     S->>D: UPDATE estado = COMPLETADA
+    S->>D: INSERT pagos (PENDIENTE, tarifa del cuidador)
+
+    Fam->>F: Ve la solicitud COMPLETADA y pulsa "Pagar"
+    F->>A: PATCH /api/v1/pagos/{id}/pagar
+    A->>D: UPDATE pagos COMPLETADO (solo la familia y solo si está PENDIENTE)
 
     Fam->>F: Ya completado, deja una valoración
     F->>A: POST /api/v1/valoraciones {puntuacion, comentario}
