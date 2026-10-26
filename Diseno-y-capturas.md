@@ -75,5 +75,8 @@ Capturas de la aplicación en funcionamiento (vista de escritorio, salvo las que
 **<ins>Panel de administración en vista móvil (las tablas se convierten en tarjetas)</ins>**
 ![admin-movil](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/admin-movil.png?raw=true)
 
+**<ins>Panel de administración: sección Pagos</ins>**
+![admin-pagos](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-11-admin-pagos.png?raw=true)
+
 ---
 [🏠 Volver al índice](Home)
