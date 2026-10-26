@@ -34,7 +34,9 @@
 
 ## 🛡 Decisiones del panel de administración
 
-🧱 **Un componente por bloque del panel.** En vez de una vista gigante, <mark>AdminView</mark> reparte los datos por _props_ a ocho componentes pequeños (<mark>AdminAvisos</mark>, <mark>AdminTarjetas</mark>, <mark>AdminBarras</mark>, <mark>AdminPagos</mark>, <mark>AdminCuidadores</mark>, <mark>AdminValoraciones</mark>, <mark>AdminUsuarios</mark> y <mark>AdminSolicitudes</mark>) que avisan con eventos. Solo la vista habla con la API, así cada componente es fácil de probar con datos de ejemplo.
+🧱 **Un componente por bloque del panel.** En vez de una vista gigante, <mark>AdminView</mark> reparte los datos por _props_ a nueve componentes pequeños (<mark>AdminMenu</mark>, <mark>AdminAvisos</mark>, <mark>AdminTarjetas</mark>, <mark>AdminBarras</mark>, <mark>AdminPagos</mark>, <mark>AdminCuidadores</mark>, <mark>AdminValoraciones</mark>, <mark>AdminUsuarios</mark> y <mark>AdminSolicitudes</mark>) que avisan con eventos. Solo la vista habla con la API, así cada componente es fácil de probar con datos de ejemplo.
+
+🗂️ **Una sección a la vez.** El panel se divide en Resumen, Solicitudes y Usuarios con un menú lateral (en móvil, una fila de pestañas). La vista guarda en una variable qué sección se ve y pinta solo esa con <mark>v-if</mark>. Los datos se cargan una sola vez al entrar, así que cambiar de sección es instantáneo y no hace más peticiones. Se eligió una sola vista y no rutas distintas (por ejemplo <mark>/admin/usuarios</mark>) por sencillez: una única vista habla con la API.
 
 📊 **Gráficos hechos con CSS, sin librerías.** Las barras son bloques con un ancho en porcentaje. Así no se añade ninguna dependencia nueva y el panel carga igual de rápido.
 
