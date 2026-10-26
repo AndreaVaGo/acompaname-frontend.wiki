@@ -59,15 +59,15 @@ La vista <mark>AdminView</mark> es la única que habla con la API (a través de 
 | ⚠️ <mark>AdminAvisos</mark> | Qué requiere atención, con un botón que abre la sección Solicitudes ya filtrada por pendientes |
 | 🔢 <mark>AdminTarjetas</mark> | Familias, cuidadores (y cuántos están disponibles ahora), solicitudes, ingresos cobrados y valoración media |
 | 📊 <mark>AdminBarras</mark> | Barras de «Solicitudes por estado» y «Tipo de cuidado», hechas solo con CSS |
-| 💶 <mark>AdminPagos</mark> | Importe cobrado y pendiente |
+| 💶 <mark>AdminPagos</mark> | Importe cobrado y pendiente, con barra de porcentaje cobrado |
 | 🏅 <mark>AdminCuidadores</mark> | Los cuidadores mejor valorados |
 | ⭐ <mark>AdminValoraciones</mark> | Las últimas valoraciones, con botón **Eliminar** y confirmación en la propia fila |
-| 👥 <mark>AdminUsuarios</mark> | Tabla de usuarios con rol y estado, y botón **Bloquear / Desbloquear** (en su propia fila pone «Tú») |
-| 📋 <mark>AdminSolicitudes</mark> | Tabla de solicitudes con filtro por estado |
+| 👥 <mark>AdminUsuarios</mark> | Tabla de usuarios con botones por rol, buscador y botón **Bloquear / Desbloquear** (en su propia fila pone «Tú») |
+| 📋 <mark>AdminSolicitudes</mark> | Tabla de solicitudes con botones de estado de colores |
 | 💶 <mark>AdminPagosTarjetas</mark> | Sección Pagos: total cobrado, pendiente de cobro, porcentaje cobrado, importe medio y pagos sin cobrar más de 7 días |
 | 📅 <mark>AdminPagosMeses</mark> | Sección Pagos: gráfico de barras con lo cobrado y lo pendiente de cada mes |
 | 📊 <mark>AdminPagosBarras</mark> | Sección Pagos: barras de lo facturado por tipo de cuidado y de los cuidadores que más han cobrado |
-| 🧾 <mark>AdminPagosTabla</mark> | Sección Pagos: tabla de detalle con filtro por estado y buscador por familia o cuidador |
+| 🧾 <mark>AdminPagosTabla</mark> | Sección Pagos: tabla de detalle con botones de estado, días sin cobrar destacados y buscador por familia o cuidador |
 
 En pantallas de menos de 640 px las tablas de usuarios y solicitudes se convierten en tarjetas (etiqueta a la izquierda, valor a la derecha), para que el botón Bloquear siempre esté a la vista.
 
