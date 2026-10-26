@@ -34,9 +34,15 @@
 
 ## 🛡 Decisiones del panel de administración
 
-🧱 **Un componente por bloque del panel.** En vez de una vista gigante, <mark>AdminView</mark> reparte los datos por _props_ a nueve componentes pequeños (<mark>AdminMenu</mark>, <mark>AdminAvisos</mark>, <mark>AdminTarjetas</mark>, <mark>AdminBarras</mark>, <mark>AdminPagos</mark>, <mark>AdminCuidadores</mark>, <mark>AdminValoraciones</mark>, <mark>AdminUsuarios</mark> y <mark>AdminSolicitudes</mark>) que avisan con eventos. Solo la vista habla con la API, así cada componente es fácil de probar con datos de ejemplo.
+🧱 **Un componente por bloque del panel.** En vez de una vista gigante, <mark>AdminView</mark> reparte los datos por _props_ a trece componentes pequeños (<mark>AdminMenu</mark>, <mark>AdminAvisos</mark>, <mark>AdminTarjetas</mark>, <mark>AdminBarras</mark>, <mark>AdminPagos</mark>, <mark>AdminCuidadores</mark>, <mark>AdminValoraciones</mark>, <mark>AdminUsuarios</mark>, <mark>AdminSolicitudes</mark> y los cuatro de la sección Pagos: <mark>AdminPagosTarjetas</mark>, <mark>AdminPagosMeses</mark>, <mark>AdminPagosBarras</mark> y <mark>AdminPagosTabla</mark>) que avisan con eventos. Solo la vista habla con la API, así cada componente es fácil de probar con datos de ejemplo.
 
-🗂️ **Una sección a la vez.** El panel se divide en Resumen, Solicitudes y Usuarios con un menú lateral (en móvil, una fila de pestañas). La vista guarda en una variable qué sección se ve y pinta solo esa con <mark>v-if</mark>. Los datos se cargan una sola vez al entrar, así que cambiar de sección es instantáneo y no hace más peticiones. Se eligió una sola vista y no rutas distintas (por ejemplo <mark>/admin/usuarios</mark>) por sencillez: una única vista habla con la API.
+🗂️ **Una sección a la vez.** El panel se divide en Resumen, Solicitudes, Pagos y Usuarios con un menú lateral (en móvil, una fila de pestañas). La vista guarda en una variable qué sección se ve y pinta solo esa con <mark>v-if</mark>. Los datos se cargan una sola vez al entrar, así que cambiar de sección es instantáneo y no hace más peticiones. Se eligió una sola vista y no rutas distintas (por ejemplo <mark>/admin/usuarios</mark>) por sencillez: una única vista habla con la API.
+
+💶 **La sección Pagos solo dibuja; los cálculos los hace el backend.** El backend devuelve ya calculados los totales, los porcentajes, los últimos seis meses y el ranking de cuidadores (<mark>GET /admin/pagos/resumen</mark>), y aparte el detalle con filtro por estado (<mark>GET /admin/pagos</mark>). El frontend solo reparte esos datos a cuatro componentes, así no se repiten cuentas en dos sitios.
+
+♻️ **Se reutiliza <mark>AdminBarras</mark> para «Estado de los pagos».** Cobrados, pendientes y cancelados son tres filas con una cantidad, igual que «Solicitudes por estado», así que no hizo falta un componente nuevo.
+
+🔎 **Estado en el servidor, búsqueda en el navegador.** Al elegir un estado en la tabla de pagos se vuelven a pedir los pagos al backend (<mark>?estado=</mark>); el buscador por familia o cuidador filtra en el navegador la lista que ya está cargada.
 
 📊 **Gráficos hechos con CSS, sin librerías.** Las barras son bloques con un ancho en porcentaje. Así no se añade ninguna dependencia nueva y el panel carga igual de rápido.
 
