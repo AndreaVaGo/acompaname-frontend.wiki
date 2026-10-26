@@ -23,7 +23,7 @@ flowchart TD
         SolCui[SolicitudesCuidadorView]
         EditPerfil[EditarPerfilView]
         Cuenta[MiPerfil / EditarDatos / CambiarPassword]
-        Admin[AdminView + 8 componentes del panel]
+        Admin[AdminView + 9 componentes del panel]
     end
 
     subgraph STATE["🗂️ Estado global (Pinia)"]
