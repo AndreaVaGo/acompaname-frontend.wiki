@@ -8,7 +8,7 @@ Este repositorio contiene la **aplicación web** del proyecto, desarrollada con 
 
 Proyecto final del bootcamp de Desarrollo Web Full Stack (850h) en **Factoría F5 — Digital Academy**.
 
-![Vue](https://img.shields.io/badge/Vue-3-42b883) ![Vite](https://img.shields.io/badge/Vite-8-646CFF) ![Pinia](https://img.shields.io/badge/Pinia-estado-yellow) ![Vitest](https://img.shields.io/badge/tests-487-success) ![Responsive](https://img.shields.io/badge/responsive-768px-blue)
+![Vue](https://img.shields.io/badge/Vue-3-42b883) ![Vite](https://img.shields.io/badge/Vite-8-646CFF) ![Pinia](https://img.shields.io/badge/Pinia-estado-yellow) ![Vitest](https://img.shields.io/badge/tests-522-success) ![Responsive](https://img.shields.io/badge/responsive-768px-blue)
 
 ---
 
@@ -45,7 +45,8 @@ El **administrador** tiene su propio panel (<mark>/admin</mark>), donde puede:
 - 📊 Ver un resumen de la actividad: familias, cuidadores, solicitudes, ingresos y valoración media, con gráficos y avisos
 - 🚫 Bloquear y desbloquear cuentas de usuario
 - 🗑️ Eliminar valoraciones inadecuadas
-- 📋 Consultar las solicitudes y filtrarlas por estado, todo en un menú lateral con tres secciones (Resumen, Solicitudes y Usuarios)
+- 💶 Analizar los pagos: lo cobrado y lo pendiente, con gráficos por mes, por estado, por tipo de cuidado y por cuidador, y una tabla de detalle con filtro y buscador
+- 📋 Consultar las solicitudes y filtrarlas por estado, todo en un menú lateral con cuatro secciones (Resumen, Solicitudes, Pagos y Usuarios)
 
 Cualquier visitante puede consultar el **aviso legal** y la **política de privacidad** desde el pie de página.
 
