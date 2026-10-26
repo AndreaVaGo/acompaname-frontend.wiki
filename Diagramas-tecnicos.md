@@ -23,7 +23,7 @@ flowchart TD
         SolCui[SolicitudesCuidadorView]
         EditPerfil[EditarPerfilView]
         Cuenta[MiPerfil / EditarDatos / CambiarPassword]
-        Admin[AdminView + 9 componentes del panel]
+        Admin[AdminView + 13 componentes del panel]
     end
 
     subgraph STATE["🗂️ Estado global (Pinia)"]
@@ -357,10 +357,10 @@ sequenceDiagram
     participant A as API REST (/api/v1/admin)
 
     Adm->>V: Entra en /admin (el router comprueba el rol ADMIN)
-    V->>R: getEstadisticas(), getAvisos(), getMejoresCuidadores(), getUltimasValoraciones(), getUsuarios() y getSolicitudes()
-    R->>A: GET /admin/estadisticas, /avisos, /cuidadores/mejor-valorados, /valoraciones/ultimas, /usuarios y /solicitudes
+    V->>R: getEstadisticas(), getAvisos(), getMejoresCuidadores(), getUltimasValoraciones(), getUsuarios(), getSolicitudes(), getPagosResumen() y getPagos()
+    R->>A: GET /admin/estadisticas, /avisos, /cuidadores/mejor-valorados, /valoraciones/ultimas, /usuarios, /solicitudes, /pagos/resumen y /pagos
     A-->>V: Datos del panel
-    V->>V: Reparte los datos por props a los 8 componentes
+    V->>V: Reparte los datos por props a los componentes de la sección activa
 
     Adm->>V: Pulsa Bloquear en un usuario
     V->>R: cambiarActivo(id, false)
