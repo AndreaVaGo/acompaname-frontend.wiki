@@ -6,7 +6,7 @@
 src/
 ├── assets/          Imágenes, bocetos y diagramas
 ├── components/      NavBar, AppFooter, SolicitudCard, FotoCuidador (reutilizables)
-│   └── admin/       Piezas del panel: Menu, Avisos, Tarjetas, Barras, Pagos, Cuidadores, Valoraciones, Usuarios y Solicitudes
+│   └── admin/       Piezas del panel: Menu, Avisos, Tarjetas, Barras, Pagos, Cuidadores, Valoraciones, Usuarios, Solicitudes y cuatro piezas de la sección Pagos
 ├── pinia/           Configuración de Pinia
 ├── repositories/    Admin, Auth, Cuidador, Pago, Role, Solicitud, Usuario, Valoracion + Repository base
 ├── router/          Definición de rutas
@@ -43,7 +43,7 @@ Esta estructura separa claramente responsabilidades: las **vistas** (<mark>views
 | 16 | 🔐 **Cambiar contraseña** | <mark>/cambiar-password</mark> | Contraseña actual, nueva y repetida |
 | 17 | ⚖️ **Aviso legal** | <mark>/aviso-legal</mark> | Datos del titular y condiciones de uso (público) |
 | 18 | 🛡️ **Política de privacidad** | <mark>/privacidad</mark> | Cómo se tratan los datos personales (público) |
-| 19 | 📊 **Panel de administración** (Administrador) | <mark>/admin</mark> | Menú lateral con tres secciones: Resumen, Solicitudes y Usuarios |
+| 19 | 📊 **Panel de administración** (Administrador) | <mark>/admin</mark> | Menú lateral con cuatro secciones: Resumen, Solicitudes, Pagos y Usuarios |
 
 Las rutas privadas comprueban en el router que haya sesión y, cuando hace falta, el rol (<mark>FAMILIA</mark>, <mark>CUIDADOR</mark> o <mark>ADMIN</mark>); si no se cumple, redirigen al login.
 
@@ -51,11 +51,11 @@ Cada vista incluye sus correspondientes estados vacíos (por ejemplo, "Aún no t
 
 ## 🛡 El panel de administración por dentro
 
-La vista <mark>AdminView</mark> es la única que habla con la API (a través de <mark>AdminRepository</mark>). Reparte los datos por <mark>props</mark> a nueve componentes pequeños de <mark>components/admin/</mark>, que avisan con eventos cuando el administrador pulsa algo:
+La vista <mark>AdminView</mark> es la única que habla con la API (a través de <mark>AdminRepository</mark>). Reparte los datos por <mark>props</mark> a trece componentes pequeños de <mark>components/admin/</mark>, que avisan con eventos cuando el administrador pulsa algo:
 
 | Componente | Qué muestra |
 |---|---|
-| 🧭 <mark>AdminMenu</mark> | Menú lateral con las secciones Resumen, Solicitudes y Usuarios (en móvil, una fila de pestañas) |
+| 🧭 <mark>AdminMenu</mark> | Menú lateral con las secciones Resumen, Solicitudes, Pagos y Usuarios (en móvil, una fila de pestañas) |
 | ⚠️ <mark>AdminAvisos</mark> | Qué requiere atención, con un botón que abre la sección Solicitudes ya filtrada por pendientes |
 | 🔢 <mark>AdminTarjetas</mark> | Familias, cuidadores (y cuántos están disponibles ahora), solicitudes, ingresos cobrados y valoración media |
 | 📊 <mark>AdminBarras</mark> | Barras de «Solicitudes por estado» y «Tipo de cuidado», hechas solo con CSS |
@@ -64,6 +64,10 @@ La vista <mark>AdminView</mark> es la única que habla con la API (a través de 
 | ⭐ <mark>AdminValoraciones</mark> | Las últimas valoraciones, con botón **Eliminar** y confirmación en la propia fila |
 | 👥 <mark>AdminUsuarios</mark> | Tabla de usuarios con rol y estado, y botón **Bloquear / Desbloquear** (en su propia fila pone «Tú») |
 | 📋 <mark>AdminSolicitudes</mark> | Tabla de solicitudes con filtro por estado |
+| 💶 <mark>AdminPagosTarjetas</mark> | Sección Pagos: total cobrado, pendiente de cobro, porcentaje cobrado, importe medio y pagos sin cobrar más de 7 días |
+| 📅 <mark>AdminPagosMeses</mark> | Sección Pagos: gráfico de barras con lo cobrado y lo pendiente de cada mes |
+| 📊 <mark>AdminPagosBarras</mark> | Sección Pagos: barras de lo facturado por tipo de cuidado y de los cuidadores que más han cobrado |
+| 🧾 <mark>AdminPagosTabla</mark> | Sección Pagos: tabla de detalle con filtro por estado y buscador por familia o cuidador |
 
 En pantallas de menos de 640 px las tablas de usuarios y solicitudes se convierten en tarjetas (etiqueta a la izquierda, valor a la derecha), para que el botón Bloquear siempre esté a la vista.
 
