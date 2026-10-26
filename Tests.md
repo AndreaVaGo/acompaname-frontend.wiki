@@ -2,7 +2,7 @@
 
 # ✅ Tests
 
-El proyecto tiene **470 tests unitarios** en 46 archivos (Vitest + Vue Test Utils) y **9 tests e2e** (Playwright). Los unitarios mockean el repositorio correspondiente (<mark>vi.spyOn(Repository.prototype, "metodo")</mark>) para no depender de que el backend esté levantado. Los repositorios tienen además sus propios tests, que simulan <mark>fetch</mark> y comprueban la ruta, el método y los errores de cada llamada.
+El proyecto tiene **476 tests unitarios** en 46 archivos (Vitest + Vue Test Utils) y **9 tests e2e** (Playwright). Los unitarios mockean el repositorio correspondiente (<mark>vi.spyOn(Repository.prototype, "metodo")</mark>) para no depender de que el backend esté levantado. Los repositorios tienen además sus propios tests, que simulan <mark>fetch</mark> y comprueban la ruta, el método y los errores de cada llamada.
 
 ## Tests unitarios
 
@@ -10,7 +10,7 @@ Están en <mark>src/tests/</mark>, con la misma estructura de carpetas que <mark
 
 | Carpeta | Qué comprueba | Tests |
 |---|---|---|
-| 🧱 <mark>components/</mark> | <mark>AppFooter</mark>, <mark>NavBar</mark> (enlaces, avisos, menú de la cuenta, cerrar sesión, visitante y administrador), <mark>FotoCuidador</mark> y <mark>SolicitudCard</mark> (incluido el aviso de pagado) | 84 |
+| 🧱 <mark>components/</mark> | <mark>AppFooter</mark>, <mark>NavBar</mark> (enlaces, avisos, menú de la cuenta, cerrar sesión, visitante y administrador), <mark>FotoCuidador</mark> y <mark>SolicitudCard</mark> (incluido que Pagar solo sale con la solicitud completada) | 89 |
 | 🛡️ <mark>components/admin/</mark> | Los ocho bloques del panel: <mark>AdminAvisos</mark>, <mark>AdminTarjetas</mark>, <mark>AdminBarras</mark>, <mark>AdminPagos</mark>, <mark>AdminCuidadores</mark>, <mark>AdminValoraciones</mark> (con la confirmación al eliminar), <mark>AdminUsuarios</mark> (Bloquear, Desbloquear y «Tú») y <mark>AdminSolicitudes</mark> (filtro por estado) | 40 |
 | 🍍 <mark>stores/</mark> | <mark>AuthStore</mark> (login, logout, rol activo y foto) | 11 |
 | 🧭 <mark>router/</mark> | Rutas privadas, roles (incluido <mark>/admin</mark> solo para el administrador) y redirecciones | 11 |
@@ -18,7 +18,7 @@ Están en <mark>src/tests/</mark>, con la misma estructura de carpetas que <mark
 | 🔑 <mark>views/auth/</mark> | <mark>LoginView</mark> y <mark>RegisterView</mark> (campos vacíos, acceso correcto, errores del servidor y cuenta bloqueada) | 14 |
 | 🌍 <mark>views/common/</mark> | <mark>LandingView</mark>, <mark>HistorialView</mark>, <mark>MiPerfilView</mark>, <mark>EditarDatosView</mark>, <mark>CambiarPasswordView</mark> y las páginas legales | 56 |
 | 🧑‍⚕️ <mark>views/caregiver/</mark> | <mark>EditarPerfilView</mark> y <mark>SolicitudesCuidadorView</mark> (aceptar, rechazar, errores y foto de perfil) | 39 |
-| 👨‍👩‍👧 <mark>views/family/</mark> | <mark>BuscarView</mark> (filtros, incluido el de fechas), <mark>PerfilCuidadorView</mark> (reseñas), <mark>SolicitarServicioView</mark>, <mark>SolicitudesFamiliaView</mark>, <mark>ConfirmacionView</mark>, <mark>CheckoutView</mark> y <mark>ValorarView</mark> | 115 |
+| 👨‍👩‍👧 <mark>views/family/</mark> | <mark>BuscarView</mark> (filtros, incluido el de fechas), <mark>PerfilCuidadorView</mark> (reseñas), <mark>SolicitarServicioView</mark>, <mark>SolicitudesFamiliaView</mark>, <mark>ConfirmacionView</mark>, <mark>CheckoutView</mark> y <mark>ValorarView</mark> | 116 |
 | 📊 <mark>views/admin/</mark> | <mark>AdminView</mark>: carga del panel, errores, bloquear y desbloquear, eliminar valoraciones y filtro de solicitudes | 15 |
 | 🔌 <mark>repositories/</mark> | <mark>Repository</mark> (clase base), <mark>UsuarioRepository</mark>, <mark>AdminRepository</mark> y el resto de repositorios (rutas, métodos y errores) | 60 |
 
