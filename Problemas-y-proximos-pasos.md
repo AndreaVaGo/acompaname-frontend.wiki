@@ -10,6 +10,7 @@
 - 🎨 Algunas vistas todavía tienen colores escritos a mano en el CSS en vez de usar las variables de la paleta (pendiente de <mark>refactorizar</mark>).
 - 🚫 Una cuenta bloqueada ve el mismo mensaje que con una contraseña incorrecta («Email o contraseña incorrectos, o tu cuenta está bloqueada.»), porque el backend responde igual en los dos casos.
 - 👤 Solo existe un administrador, que se crea desde el backend con variables de entorno: no hay pantalla para crear más ni para cambiar su email.
+- 💶 Los pagos solo guardan la fecha en que se crean, no la fecha de cobro: el panel no puede medir cuánto tarda una familia en pagar, y «Sin cobrar» cuenta los días desde que se creó el pago.
 
 # 🗺️ Próximos pasos
 
@@ -17,6 +18,7 @@
 - 🌐 Revisar la configuración de CORS tras la migración a JWT
 - 💳 Conectar el checkout con una pasarela de pago real (por ejemplo Stripe en modo test)
 - 🖼️ Guardar las fotos de perfil como archivos en un almacenamiento externo (ahora se envían reducidas a 300 px y se guardan como texto)
+- 📅 Guardar la fecha de cobro de cada pago para poder analizar cuánto tarda en pagarse
 - 🚀 Desplegar frontend y backend
 
 ---
