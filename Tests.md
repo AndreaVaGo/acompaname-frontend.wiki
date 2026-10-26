@@ -2,7 +2,7 @@
 
 # ✅ Tests
 
-El proyecto tiene **522 tests unitarios** en 51 archivos (Vitest + Vue Test Utils) y **15 tests e2e** (Playwright). Los unitarios mockean el repositorio correspondiente (<mark>vi.spyOn(Repository.prototype, "metodo")</mark>) para no depender de que el backend esté levantado. Los repositorios tienen además sus propios tests, que simulan <mark>fetch</mark> y comprueban la ruta, el método y los errores de cada llamada.
+El proyecto tiene **540 tests unitarios** en 51 archivos (Vitest + Vue Test Utils) y **16 tests e2e** (Playwright). Los unitarios mockean el repositorio correspondiente (<mark>vi.spyOn(Repository.prototype, "metodo")</mark>) para no depender de que el backend esté levantado. Los repositorios tienen además sus propios tests, que simulan <mark>fetch</mark> y comprueban la ruta, el método y los errores de cada llamada.
 
 ## Tests unitarios
 
@@ -11,7 +11,7 @@ Están en <mark>src/tests/</mark>, con la misma estructura de carpetas que <mark
 | Carpeta | Qué comprueba | Tests |
 |---|---|---|
 | 🧱 <mark>components/</mark> | <mark>AppFooter</mark>, <mark>NavBar</mark> (enlaces, avisos, menú de la cuenta, cerrar sesión, visitante y administrador), <mark>FotoCuidador</mark> y <mark>SolicitudCard</mark> (incluido que Pagar solo sale con la solicitud completada) | 89 |
-| 🛡️ <mark>components/admin/</mark> | Los trece bloques del panel: <mark>AdminMenu</mark> (menú lateral), <mark>AdminAvisos</mark>, <mark>AdminTarjetas</mark>, <mark>AdminBarras</mark>, <mark>AdminPagos</mark>, <mark>AdminCuidadores</mark>, <mark>AdminValoraciones</mark> (con la confirmación al eliminar), <mark>AdminUsuarios</mark> (Bloquear, Desbloquear y «Tú»), <mark>AdminSolicitudes</mark> (filtro por estado) y los cuatro de la sección Pagos (<mark>AdminPagosTarjetas</mark>, <mark>AdminPagosMeses</mark>, <mark>AdminPagosBarras</mark> y <mark>AdminPagosTabla</mark>) | 71 |
+| 🛡️ <mark>components/admin/</mark> | Los trece bloques del panel: <mark>AdminMenu</mark> (menú lateral), <mark>AdminAvisos</mark>, <mark>AdminTarjetas</mark>, <mark>AdminBarras</mark>, <mark>AdminPagos</mark>, <mark>AdminCuidadores</mark>, <mark>AdminValoraciones</mark> (con la confirmación al eliminar), <mark>AdminUsuarios</mark> (filtros por rol, buscador, Bloquear, Desbloquear y «Tú»), <mark>AdminSolicitudes</mark> (botones de estado) y los cuatro de la sección Pagos (<mark>AdminPagosTarjetas</mark>, <mark>AdminPagosMeses</mark>, <mark>AdminPagosBarras</mark> y <mark>AdminPagosTabla</mark>) | 89 |
 | 🍍 <mark>stores/</mark> | <mark>AuthStore</mark> (login, logout, rol activo y foto) | 11 |
 | 🧭 <mark>router/</mark> | Rutas privadas, roles (incluido <mark>/admin</mark> solo para el administrador) y redirecciones | 11 |
 | 🛠️ <mark>utils/</mark> | <mark>formatearFecha</mark>, <mark>formatearEuros</mark>, <mark>mensajeDeError</mark> y <mark>reducirImagen</mark> | 25 |
@@ -22,7 +22,7 @@ Están en <mark>src/tests/</mark>, con la misma estructura de carpetas que <mark
 | 📊 <mark>views/admin/</mark> | <mark>AdminView</mark>: carga del panel, errores, bloquear y desbloquear, eliminar valoraciones, filtro de solicitudes y cambio de sección con el menú y la sección Pagos | 27 |
 | 🔌 <mark>repositories/</mark> | <mark>Repository</mark> (clase base), <mark>UsuarioRepository</mark>, <mark>AdminRepository</mark> y el resto de repositorios (rutas, métodos y errores) | 63 |
 
-Entre los componentes, las utilidades y la vista, el panel de administración tiene **103 tests unitarios**.
+Entre los componentes, las utilidades y la vista, el panel de administración tiene **116 tests unitarios**.
 
 ```bash
 npm run test:unit
@@ -49,7 +49,7 @@ Los tests e2e abren un navegador de verdad y usan la aplicación completa, así 
 - 📝 <mark>registro-login.spec.js</mark> (5): registrarse, iniciar sesión, contraseña incorrecta, email repetido y cerrar sesión.
 - 🔄 <mark>flujo-solicitud.spec.js</mark> (1): la familia solicita un servicio, el cuidador lo acepta y la familia paga y ve la confirmación y la solicitud como pagada.
 - 👀 <mark>visitante.spec.js</mark> (3): un visitante ve los cuidadores y las rutas privadas lo mandan al login.
-- 🛡️ <mark>panel-admin.spec.js</mark> (6): el administrador entra en el panel, cambia entre Resumen, Solicitudes, Pagos y Usuarios con el menú lateral, y en Pagos ve las tarjetas y los gráficos, filtra por estado y busca.
+- 🛡️ <mark>panel-admin.spec.js</mark> (7): el administrador entra en el panel, cambia entre Resumen, Solicitudes, Pagos y Usuarios con el menú lateral, y en Pagos ve las tarjetas y los gráficos, filtra por estado y busca, y en Usuarios separa por rol y busca.
 
 
 ```bash
