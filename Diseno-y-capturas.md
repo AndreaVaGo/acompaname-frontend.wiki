@@ -44,6 +44,38 @@ Proceso de diseño: **bocetos → wireframes → mockups → prototipo**, pensad
 - **Figma:** https://www.figma.com/design/iNrrCJOe6CkQXTxhGzK7rj/Acomp%C3%A1%C3%B1ame
 - **Prototipo en Lovable:** https://care-connection-hub-18.lovable.app
 
+# 🪟 Diseño final: cristal y fondo animado
+
+El diseño final parte de los mockups, pero añade un lenguaje visual común a todas las pantallas, que nació en la búsqueda de cuidadores y se extendió al resto:
+
+- 🌫️ **Fondo animado** de degradados coral y verde suaves, igual en todas las pantallas (<mark>.pantalla</mark>).
+- 🪟 **Tarjetas de cristal** translúcidas con desenfoque, una franja de color arriba y un brillo verde que sigue al ratón (<mark>.tarjeta-cristal</mark>).
+- 🎨 **Un color por estado de la solicitud:** pendiente en coral ⏳, aceptada en verde ✔, completada en azul 🎉 y rechazada en gris ✕.
+- 🔤 **Dos fuentes:** DM Sans para el texto y Fraunces (con serifa) para los títulos y el nombre de la marca.
+- 🐢 **Movimiento opcional:** las animaciones se apagan si el sistema pide reducir el movimiento.
+
+Capturas de la aplicación con el diseño final (las genera el propio test e2e de Playwright):
+
+| <ins>Login (escritorio)</ins> | <ins>Registro (escritorio)</ins> |
+|---|---|
+| ![login-escritorio](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-panel-foto-login-escritorio.png?raw=true) | ![registro-escritorio](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-panel-foto-registro-escritorio.png?raw=true) |
+
+| <ins>Login (móvil)</ins> | <ins>Registro (móvil)</ins> |
+|---|---|
+| ![login-movil](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-panel-foto-login-movil.png?raw=true) | ![registro-movil](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-panel-foto-registro-movil.png?raw=true) |
+
+| <ins>Buscar cuidadores</ins> | <ins>Perfil del cuidador</ins> | <ins>Confirmación</ins> |
+|---|---|---|
+| ![buscar](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-05-buscar.png?raw=true) | ![perfil-cuidador](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-04-perfil-cuidador.png?raw=true) | ![confirmacion](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-06-confirmacion.png?raw=true) |
+
+| <ins>Checkout</ins> | <ins>Mis pagos</ins> |
+|---|---|
+| ![checkout](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-07-checkout.png?raw=true) | ![pagos-familia](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-12-pagos-familia.png?raw=true) |
+
+| <ins>Panel de administración: resumen</ins> | <ins>Usuarios</ins> | <ins>Solicitudes</ins> |
+|---|---|---|
+| ![admin-resumen](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-08-admin-resumen.png?raw=true) | ![admin-usuarios](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-09-admin-usuarios.png?raw=true) | ![admin-solicitudes](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-10-admin-solicitudes.png?raw=true) |
+
 # 📸 Screenshots
 
 Capturas de la aplicación en funcionamiento (vista de escritorio, salvo las que indican «móvil»).
