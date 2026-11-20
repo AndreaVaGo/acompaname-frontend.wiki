@@ -5,71 +5,140 @@
 ```
 src/
 ├── assets/          Imágenes, bocetos y diagramas
-├── components/      NavBar, AppFooter, SolicitudCard, FotoCuidador (reutilizables)
-│   └── admin/       Piezas del panel: Menu, Avisos, Tarjetas, Barras, Pagos, Cuidadores, Valoraciones, Usuarios, Solicitudes y cuatro piezas de la sección Pagos
+├── components/      Piezas reutilizables (NavBar, AppFooter, SolicitudCard, CalendarioMensual, LineaDelDia, CaptchaTurnstile, SelectorGrupos, PantallaConFoto...)
+│   ├── admin/       Piezas del panel de administración (menú, avisos, tarjetas, barras, pagos, usuarios, valoraciones, sugerencias, filtros...)
+│   └── animation/   Animaciones de la página de inicio
 ├── pinia/           Configuración de Pinia
-├── repositories/    Admin, Auth, Cuidador, Pago, Role, Solicitud, Usuario, Valoracion + Repository base
-├── router/          Definición de rutas
+├── repositories/    Una clase por recurso de la API, todas extienden un Repository base
+├── router/          Definición de rutas y guardas de navegación
 ├── stores/          auth.js (estado de sesión)
-├── styles/          variables.css, base.css, style.css
-├── tests/           Tests de componentes, vistas, rutas, store y repositorios
-├── utils/           catalogoCuidados.js, formatearEuros.js, formatearFecha.js, mensajeDeError.js, reducirImagen.js
+├── styles/          variables.css, base.css y estilos compartidos
+├── tests/           Tests unitarios (componentes, vistas, rutas, store, repositorios, utilidades y estilos)
+├── utils/           Funciones puras (calendario, turnos, estimación del precio, catálogos, formato...)
 ├── views/           Una vista por pantalla, en carpetas: admin, auth, caregiver, common, family
 ├── App.vue
 └── main.js
+e2e/                 Tests de extremo a extremo con Playwright
+docs/                Banner, capturas, imágenes de diseño y PDFs del proyecto
 ```
 
-Esta estructura separa claramente responsabilidades: las **vistas** (<mark>views/</mark>) representan pantallas completas, los **componentes** (<mark>components/</mark>) contienen piezas reutilizables entre vistas, los **repositorios** (<mark>repositories/</mark>) encapsulan toda la comunicación con la API, el **store** (<mark>stores/</mark>) centraliza el estado de sesión, y los **estilos globales** (<mark>styles/</mark>) evitan duplicar valores de diseño (colores, espaciados) en cada archivo.
+Esta estructura separa claramente responsabilidades: las **vistas** (<mark>views/</mark>) representan pantallas completas, los **componentes** (<mark>components/</mark>) contienen piezas reutilizables entre vistas, los **repositorios** (<mark>repositories/</mark>) encapsulan toda la comunicación con la API, el **store** guarda el estado de la sesión y las **utilidades** (<mark>utils/</mark>) son funciones pequeñas y puras, fáciles de probar.
 
 # 📱 Pantallas y rutas
 
-| # | Pantalla | Ruta | Descripción |
-|---|---|---|---|
-| 1 | 🏠 **Landing** | <mark>/</mark> | Página pública de bienvenida, con propuesta de valor y accesos a registro/login |
-| 2 | ✍️ **Registro** | <mark>/registro</mark> | Formulario con selección de rol (Familia / Cuidador), cargado dinámicamente desde la API |
-| 3 | 🔑 **Inicio de sesión** | <mark>/login</mark> | Acceso con email y contraseña; el administrador entra directamente en su panel |
-| 4 | 🔍 **Búsqueda de cuidadores** | <mark>/buscar</mark> | Listado con filtros por ciudad, tipo de cuidado, sexo, servicios, disponibilidad, vehículo propio, valoración mínima y fechas (oculta a los cuidadores que ya tienen un servicio aceptado esos días) |
-| 5 | 🧑‍⚕️ **Perfil de cuidador** (público) | <mark>/cuidador/:id</mark> | Datos profesionales, valoración media y ventana con las reseñas de las familias |
-| 6 | 📝 **Solicitud de servicio** | <mark>/solicitar/:id</mark> | Formulario para pedir el acompañamiento a un cuidador concreto (tipo de cuidado, dirección u hospital, fechas, paciente y necesidades) |
-| 7 | ✅ **Confirmación de solicitud** | <mark>/confirmacion</mark> | Aviso de solicitud enviada |
-| 8 | 📜 **Historial de solicitudes** | <mark>/historial</mark> | Estado final de cada acompañamiento; la familia puede valorar y ve cuáles ya están valoradas |
-| 9 | 📨 **Solicitudes enviadas** (Familia) | <mark>/solicitudes</mark> | Estado de las solicitudes enviadas a distintos cuidadores |
-| 10 | 💳 **Checkout** (Familia) | <mark>/pagar/:id</mark> | Pago de un servicio (tarjeta de prueba) con pantalla de confirmación |
-| 11 | ⭐ **Formulario de valoración** (Familia) | <mark>/valorar/:id</mark> | Puntuación de 1 a 5 estrellas y comentario |
-| 12 | 📥 **Solicitudes recibidas** (Cuidador) | <mark>/solicitudes-cuidador</mark> | Gestión de aceptar/rechazar |
-| 13 | 👤 **Mi perfil** (Familia) | <mark>/mi-perfil</mark> | Datos de la cuenta |
-| 14 | ✏️ **Editar perfil** (Cuidador) | <mark>/editar-perfil</mark> | Foto (se elige desde el ordenador), especialidad, ciudad, tipo y servicios de cuidado, sexo, experiencia, tarifa, descripción, vehículo y disponibilidad |
-| 15 | 🧾 **Editar datos** | <mark>/editar-datos</mark> | Cambiar nombre, email y teléfono |
-| 16 | 🔐 **Cambiar contraseña** | <mark>/cambiar-password</mark> | Contraseña actual, nueva y repetida |
-| 17 | ⚖️ **Aviso legal** | <mark>/aviso-legal</mark> | Datos del titular y condiciones de uso (público) |
-| 18 | 🛡️ **Política de privacidad** | <mark>/privacidad</mark> | Cómo se tratan los datos personales (público) |
-| 19 | 📊 **Panel de administración** (Administrador) | <mark>/admin</mark> | Menú lateral con cuatro secciones: Resumen, Solicitudes, Pagos y Usuarios |
+Las rutas privadas comprueban en el router que haya sesión y, cuando hace falta, el rol (<mark>FAMILIA</mark>, <mark>CUIDADOR</mark> o <mark>ADMIN</mark>). Si no hay sesión, redirigen al login; con un rol que no corresponde, a la página de inicio. Cualquier dirección que no existe muestra una página «no encontrada».
 
-Las rutas privadas comprueban en el router que haya sesión y, cuando hace falta, el rol (<mark>FAMILIA</mark>, <mark>CUIDADOR</mark> o <mark>ADMIN</mark>); si no se cumple, redirigen al login.
+## 🌐 Públicas
 
-Cada vista incluye sus correspondientes estados vacíos (por ejemplo, "Aún no tienes solicitudes") y mensajes de error ante fallos de carga o de envío, para que la interfaz nunca se muestre rota ni en blanco.
+| Pantalla | Ruta | Descripción |
+|---|---|---|
+| 🏠 **Landing** | <mark>/</mark> | Bienvenida con la propuesta de valor, un «cómo funciona» animado y accesos a registro y login |
+| ✍️ **Registro** | <mark>/registro</mark> | Formulario con selección de rol (Familia / Cuidador), medidor de la fuerza de la contraseña y CAPTCHA |
+| 🔑 **Inicio de sesión** | <mark>/login</mark> | Email y contraseña con CAPTCHA; el administrador entra directamente en su panel |
+| 📧 **He olvidado mi contraseña** | <mark>/olvide-password</mark> | Pide un enlace por correo para restablecerla |
+| 🔐 **Restablecer contraseña** | <mark>/restablecer-password</mark> | Elegir una contraseña nueva con el enlace del correo (de un solo uso) |
+| 🔍 **Búsqueda de cuidadores** | <mark>/buscar</mark> | Listado con filtros y distancia; oculta a los cuidadores que están ocupados en las fechas elegidas |
+| 🧑‍⚕️ **Perfil de cuidador** | <mark>/cuidador/:id</mark> | Datos profesionales, valoración media y reseñas |
+| ⚖️ 🛡️ 📃 **Aviso legal, privacidad y términos** | <mark>/aviso-legal</mark>, <mark>/privacidad</mark>, <mark>/terminos</mark> | Páginas legales |
 
-## 🛡 El panel de administración por dentro
+## 👨‍👩‍👧 Familias (<mark>FAMILIA</mark>)
 
-La vista <mark>AdminView</mark> es la única que habla con la API (a través de <mark>AdminRepository</mark>). Reparte los datos por <mark>props</mark> a trece componentes pequeños de <mark>components/admin/</mark>, que avisan con eventos cuando el administrador pulsa algo:
+| Pantalla | Ruta | Descripción |
+|---|---|---|
+| 📝 **Solicitud de servicio** | <mark>/solicitar/:id</mark> | Tipo de cuidado, dirección u hospital, fechas y horas, hasta 5 personas con su grupo de edad, necesidades y precio estimado |
+| ✅ **Confirmación** | <mark>/confirmacion</mark> | Aviso de solicitud enviada |
+| 📨 **Mis solicitudes** | <mark>/solicitudes</mark> | Estado de cada solicitud, con chat y enlace al mapa |
+| 💳 **Checkout** | <mark>/pagar/:id</mark> | Pago de un servicio completado (simulado) |
+| 💶 **Mis pagos** | <mark>/pagos</mark> | Importes pagados y pendientes |
+| ⭐ **Valorar** | <mark>/valorar/:id</mark> | De 1 a 5 estrellas y un comentario, una sola vez por solicitud completada |
+| 👤 **Mi perfil** | <mark>/mi-perfil</mark> | Datos de la cuenta |
+
+## 🧑‍⚕️ Cuidadores (<mark>CUIDADOR</mark>)
+
+| Pantalla | Ruta | Descripción |
+|---|---|---|
+| 📥 **Solicitudes recibidas** | <mark>/solicitudes-cuidador</mark> | Aceptar o rechazar, con chat |
+| ✏️ **Editar perfil** | <mark>/editar-perfil</mark> | Foto (JPG, PNG o WebP, reducida en el navegador), especialidad, ciudad, tipos de cuidado y servicios, tarifa, descripción, vehículo, disponibilidad y distancia de desplazamiento |
+| 🗓️ **Mi calendario** | <mark>/mi-calendario</mark> | Tiempo ocupado, turnos, repetir e importar un archivo <mark>.ics</mark> (ver más abajo) |
+
+## 🤝 Familias y cuidadores
+
+| Pantalla | Ruta | Descripción |
+|---|---|---|
+| 💬 **Chat** | <mark>/chat/:id</mark> | Conversación sobre una solicitud |
+| 💡 **Sugerencias** | <mark>/sugerencias</mark> | Enviar una idea o un problema al equipo |
+
+## 🔓 Cualquier usuario con sesión
+
+| Pantalla | Ruta | Descripción |
+|---|---|---|
+| 📜 **Historial** | <mark>/historial</mark> | Estado final de cada solicitud; la familia ve cuáles ya están valoradas |
+| 🧾 **Editar datos** | <mark>/editar-datos</mark> | Nombre, email y teléfono |
+| 🔑 **Cambiar contraseña** | <mark>/cambiar-password</mark> | Contraseña actual, nueva y repetida |
+
+## 🛡 Administrador (<mark>ADMIN</mark>)
+
+| Pantalla | Ruta | Descripción |
+|---|---|---|
+| 📊 **Panel de administración** | <mark>/admin</mark> | Menú lateral con las secciones Resumen, Solicitudes, Pagos, Usuarios y Sugerencias |
+
+Cada vista incluye sus estados vacíos (por ejemplo, «Aún no tienes solicitudes») y mensajes de error ante fallos de carga o de envío, para que la interfaz nunca se muestre rota ni en blanco.
+
+# 🗓️ Calendario del cuidador
+
+La pantalla <mark>/mi-calendario</mark> permite a los cuidadores decir cuándo **no** están disponibles, para que las familias no les envíen solicitudes en esos momentos. Se compone de un calendario mensual (<mark>CalendarioMensual</mark>) y una línea del tiempo del día elegido (<mark>LineaDelDia</mark>).
+
+**Colores de los días**
+
+| Color | Significado |
+|---|---|
+| Verde suave | Libre: no hay nada anotado |
+| Azul claro | Parcialmente ocupado: hay bloques o servicios aceptados, pero quedan horas libres |
+| Azul intenso, texto blanco | **Día completo**: 8 horas o más ocupadas |
+
+Los servicios aceptados también cuentan como tiempo ocupado. Debajo del calendario, cada día lista sus servicios aceptados y sus bloques ocupados en tarjetas con una etiqueta («Servicio aceptado» u «Ocupado»). Si un servicio dura varios días, se muestra como «Desde … hasta …» en dos líneas.
+
+**Qué puede hacer el cuidador**
+
+- ➕ **Añadir un bloque ocupado** en un día, con hora de inicio, hora de fin y un motivo opcional.
+- ⏱️ **Turnos rápidos:** un botón para Mañana (07:00–15:00), Tarde (15:00–23:00) y Noche (23:00–07:00). Las horas se pueden cambiar después. Un turno que acaba antes de empezar es un turno de noche y continúa al día siguiente.
+- 🔁 **Repetir** un bloque en los días de la semana que elija (de lunes a viernes, todos los días o cualquier combinación) hasta una fecha, con un máximo de 183 días (unos seis meses). La app dice cuántos bloques se añadieron y cuántos ya existían.
+- 📥 **Importar un calendario <mark>.ics</mark>** (Google Calendar, Outlook, Apple Calendar…). Se dejan fuera los eventos repetidos, cancelados, marcados como libres o que ya han pasado, y un resumen dice cuántos se importaron, cuántos estaban duplicados y cuántos se omitieron.
+- 🗑️ Borrar un bloque en cualquier momento.
+- 🕒 La línea del tiempo del día muestra los **huecos libres** entre bloques.
+
+El backend usa estos bloques en el filtro de búsqueda y al enviar una solicitud. Las cuentas de fechas y horas están en funciones puras (<mark>utils/calendario.js</mark> y <mark>utils/turnos.js</mark>) con sus propios tests unitarios.
+
+# 🛡 El panel de administración por dentro
+
+La vista <mark>AdminView</mark> es la única que habla con la API (a través de <mark>AdminRepository</mark>). Reparte los datos por <mark>props</mark> a los componentes pequeños de <mark>components/admin/</mark>, que avisan con eventos cuando el administrador pulsa algo:
 
 | Componente | Qué muestra |
 |---|---|
-| 🧭 <mark>AdminMenu</mark> | Menú lateral con las secciones Resumen, Solicitudes, Pagos y Usuarios (en móvil, una fila de pestañas) |
+| 🧭 <mark>AdminMenu</mark> | Menú lateral con las secciones Resumen, Solicitudes, Pagos, Usuarios y Sugerencias (en móvil, una fila de pestañas) |
 | ⚠️ <mark>AdminAvisos</mark> | Qué requiere atención, con un botón que abre la sección Solicitudes ya filtrada por pendientes |
 | 🔢 <mark>AdminTarjetas</mark> | Familias, cuidadores (y cuántos están disponibles ahora), solicitudes, ingresos cobrados y valoración media |
-| 📊 <mark>AdminBarras</mark> | Barras de «Solicitudes por estado» y «Tipo de cuidado», hechas solo con CSS |
+| 📊 <mark>AdminBarras</mark> | Barras de «Solicitudes por estado» y «Tipo de cuidado», con el tiempo medio hasta aceptar una solicitud, hechas solo con CSS |
 | 💶 <mark>AdminPagos</mark> | Importe cobrado y pendiente, con barra de porcentaje cobrado |
 | 🏅 <mark>AdminCuidadores</mark> | Los cuidadores mejor valorados |
 | ⭐ <mark>AdminValoraciones</mark> | Las últimas valoraciones, con botón **Eliminar** y confirmación en la propia fila |
-| 👥 <mark>AdminUsuarios</mark> | Tabla de usuarios con botones por rol, buscador y botón **Bloquear / Desbloquear** (en su propia fila pone «Tú») |
+| 👥 <mark>AdminUsuarios</mark> | Tabla de usuarios con botones de filtro por rol (con contador), buscador y botón **Bloquear / Desbloquear** (en su propia fila pone «Tú») |
 | 📋 <mark>AdminSolicitudes</mark> | Tabla de solicitudes con botones de estado de colores |
+| 💡 <mark>AdminSugerencias</mark> | Sugerencias de familias y cuidadores, en tarjetas, con filtro por rol y buscador |
 | 💶 <mark>AdminPagosTarjetas</mark> | Sección Pagos: total cobrado, pendiente de cobro, porcentaje cobrado, importe medio y pagos sin cobrar más de 7 días |
 | 📅 <mark>AdminPagosMeses</mark> | Sección Pagos: gráfico de barras con lo cobrado y lo pendiente de cada mes |
 | 📊 <mark>AdminPagosBarras</mark> | Sección Pagos: barras de lo facturado por tipo de cuidado y de los cuidadores que más han cobrado |
 | 🧾 <mark>AdminPagosTabla</mark> | Sección Pagos: tabla de detalle con botones de estado, días sin cobrar destacados y buscador por familia o cuidador |
+| 🔘 <mark>AdminFiltros</mark> | Fila de botones para filtrar (por estado o por rol), con colores y contador opcional |
+| 💊 <mark>AdminPildora</mark> | Etiqueta de color para un estado, un rol o un tipo de cuidado |
 
-En pantallas de menos de 640 px las tablas de usuarios y solicitudes se convierten en tarjetas (etiqueta a la izquierda, valor a la derecha), para que el botón Bloquear siempre esté a la vista.
+Detalles de diseño:
+
+- El menú del administrador solo tiene **Panel**, **Cambiar contraseña** y **Cerrar sesión**: no aparece «Mi perfil» ni «Editar datos», así que el email del administrador (creado desde el backend) no se puede cambiar desde la web.
+- Solo se enseña una sección a la vez y los datos se cargan una sola vez al entrar.
+- Los gráficos son texto y CSS, sin librería de gráficos.
+- En pantallas de menos de 640 px las tablas se convierten en tarjetas (etiqueta a la izquierda, valor a la derecha), para que el botón Bloquear siempre esté a la vista.
+- Si una cuenta está bloqueada, el login muestra «Email o contraseña incorrectos, o tu cuenta está bloqueada.» (el backend responde igual que con una contraseña incorrecta).
 
 ---
 [🏠 Volver al índice](Home)
