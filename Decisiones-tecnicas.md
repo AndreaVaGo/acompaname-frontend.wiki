@@ -8,9 +8,9 @@
 
 🧭 **Componente <mark>NavBar</mark> compartido.** Para no repetir la navegación en cada vista, se refactorizó en un único componente incluido en <mark>App.vue</mark>. Muestra distintos enlaces según el rol del usuario (Familia ve "Buscar", Cuidador no, y el Administrador solo ve "Panel", "Cambiar contraseña" y "Cerrar sesión"), y a los visitantes sin sesión les ofrece "Iniciar sesión" y "Registrarme", que se ocultan en las propias pantallas de login y registro.
 
-🔌 **Repository Pattern para el consumo de la API.** Cada entidad tiene su propio repositorio (<mark>UsuarioRepository</mark>, <mark>SolicitudRepository</mark>, etc.) que extiende de una clase base (<mark>Repository.js</mark>) con los métodos genéricos <mark>get</mark>/<mark>post</mark>/<mark>put</mark>/<mark>delete</mark>. Esta clase base añade automáticamente las cabeceras de autenticación (Basic Auth, leyendo las credenciales guardadas en <mark>sessionStorage</mark> tras el login), de forma que las vistas nunca gestionan la autenticación directamente, solo llaman a métodos de negocio como <mark>getMiPerfil()</mark> o <mark>getMisSolicitudes()</mark>. Este patrón también simplifica el testing: los componentes se testean mockeando únicamente el repositorio correspondiente (<mark>vi.spyOn(Repository.prototype, "metodo")</mark>), sin necesidad de levantar el backend real durante los tests.
+🔌 **Repository Pattern para el consumo de la API.** Cada recurso tiene su propio repositorio (<mark>UsuarioRepository</mark>, <mark>SolicitudRepository</mark>, <mark>MensajeRepository</mark>, etc.) que extiende de una clase base (<mark>Repository.js</mark>) con los métodos genéricos <mark>get</mark>/<mark>post</mark>/<mark>put</mark>/<mark>patch</mark>/<mark>delete</mark>. Esta clase base añade sola la cabecera <mark>Authorization: Bearer</mark> con el token JWT y traduce los errores del servidor, así que ninguna vista tiene que repetir ese código. Las vistas nunca llaman a <mark>fetch</mark> directamente, y en los tests basta con simular el repositorio.
 
-🍍 **Estado de sesión con Pinia.** El store <mark>useAuthStore</mark> guarda <mark>id</mark>, <mark>email</mark>, <mark>rol</mark> y <mark>credenciales</mark> del usuario autenticado (persistidos en <mark>sessionStorage</mark> para sobrevivir recargas de página), con acciones <mark>login()</mark> y <mark>logout()</mark>. Esto permite que cualquier vista consulte el rol o los datos del usuario activo — por ejemplo, para mostrar u ocultar el botón "Solicitar servicio" en el perfil de un cuidador según si quien lo visualiza es una familia o otro cuidador.
+🍍 **Estado de sesión con Pinia.** El store <mark>useAuthStore</mark> guarda <mark>id</mark>, <mark>email</mark>, <mark>rol</mark> y el <mark>token</mark> del usuario autenticado (en <mark>sessionStorage</mark>, así sobreviven a las recargas pero se borran al cerrar la pestaña), con acciones <mark>login()</mark> y <mark>logout()</mark>. La contraseña no se guarda nunca. La foto del perfil se guarda solo en memoria porque puede ser grande. Así cualquier vista puede consultar el rol o los datos del usuario activo, por ejemplo para decidir qué enlaces enseña la barra de navegación o qué rutas deja abrir el router.
 
 🃏 **Componente <mark>SolicitudCard</mark> reutilizable.** La tarjeta que muestra una solicitud (familia/cuidador, tipo de cuidado, fecha, notas y estado) se repetía casi de forma idéntica en las vistas de "Solicitudes recibidas" y "Solicitudes enviadas", con la única diferencia de mostrar o no los botones de Aceptar/Rechazar. Se refactorizó en un componente único que recibe esos datos por _props_, evitando duplicar el HTML y el CSS en dos archivos.
 
@@ -26,7 +26,7 @@
 
 ⭐ **Reseñas del cuidador desde un endpoint público.** El perfil público de un cuidador carga sus valoraciones con <mark>GET /valoraciones/cuidador/{id}</mark> y las muestra en una ventana. El listado general de valoraciones (<mark>GET /valoraciones</mark>) solo devuelve las del usuario con sesión, porque el filtrado se hace en el backend y no en el frontend.
 
-⚖️ **Pie de página y páginas legales.** Un componente <mark>AppFooter</mark> compartido enlaza el aviso legal y la política de privacidad desde todas las pantallas, como se espera de una web real.
+⚖️ **Pie de página y páginas legales.** Un componente <mark>AppFooter</mark> compartido enlaza el aviso legal, la política de privacidad y los términos y condiciones desde todas las pantallas, como se espera de una web real.
 
 🧹 **Refactorizar sin cambiar el comportamiento.** Después de la entrega se renombraron las carpetas de las vistas al inglés (<mark>family</mark>, <mark>caregiver</mark>, <mark>common</mark>) y se amplió el conjunto de tests. Cada paso se hizo en su propia rama y su propio commit, y los tests siguen en verde.
 
@@ -34,9 +34,9 @@
 
 ## 🛡 Decisiones del panel de administración
 
-🧱 **Un componente por bloque del panel.** En vez de una vista gigante, <mark>AdminView</mark> reparte los datos por _props_ a trece componentes pequeños (<mark>AdminMenu</mark>, <mark>AdminAvisos</mark>, <mark>AdminTarjetas</mark>, <mark>AdminBarras</mark>, <mark>AdminPagos</mark>, <mark>AdminCuidadores</mark>, <mark>AdminValoraciones</mark>, <mark>AdminUsuarios</mark>, <mark>AdminSolicitudes</mark> y los cuatro de la sección Pagos: <mark>AdminPagosTarjetas</mark>, <mark>AdminPagosMeses</mark>, <mark>AdminPagosBarras</mark> y <mark>AdminPagosTabla</mark>) que avisan con eventos. Solo la vista habla con la API, así cada componente es fácil de probar con datos de ejemplo.
+🧱 **Un componente por bloque del panel.** En vez de una vista gigante, <mark>AdminView</mark> reparte los datos por _props_ a dieciséis componentes pequeños (<mark>AdminMenu</mark>, <mark>AdminAvisos</mark>, <mark>AdminTarjetas</mark>, <mark>AdminBarras</mark>, <mark>AdminPagos</mark>, <mark>AdminCuidadores</mark>, <mark>AdminValoraciones</mark>, <mark>AdminUsuarios</mark>, <mark>AdminSolicitudes</mark> y los cuatro de la sección Pagos: <mark>AdminPagosTarjetas</mark>, <mark>AdminPagosMeses</mark>, <mark>AdminPagosBarras</mark> y <mark>AdminPagosTabla</mark>) que avisan con eventos. Solo la vista habla con la API, así cada componente es fácil de probar con datos de ejemplo.
 
-🗂️ **Una sección a la vez.** El panel se divide en Resumen, Solicitudes, Pagos y Usuarios con un menú lateral (en móvil, una fila de pestañas). La vista guarda en una variable qué sección se ve y pinta solo esa con <mark>v-if</mark>. Los datos se cargan una sola vez al entrar, así que cambiar de sección es instantáneo y no hace más peticiones. Se eligió una sola vista y no rutas distintas (por ejemplo <mark>/admin/usuarios</mark>) por sencillez: una única vista habla con la API.
+🗂️ **Una sección a la vez.** El panel se divide en Resumen, Solicitudes, Pagos, Usuarios y Sugerencias con un menú lateral (en móvil, una fila de pestañas). La vista guarda en una variable qué sección se ve y pinta solo esa con <mark>v-if</mark>. Los datos se cargan una sola vez al entrar, así que cambiar de sección es instantáneo y no hace más peticiones. Se eligió una sola vista y no rutas distintas (por ejemplo <mark>/admin/usuarios</mark>) por sencillez: una única vista habla con la API.
 
 💶 **La sección Pagos solo dibuja; los cálculos los hace el backend.** El backend devuelve ya calculados los totales, los porcentajes, los últimos seis meses y el ranking de cuidadores (<mark>GET /admin/pagos/resumen</mark>), y aparte el detalle con filtro por estado (<mark>GET /admin/pagos</mark>). El frontend solo reparte esos datos a cuatro componentes, así no se repiten cuentas en dos sitios.
 
@@ -57,6 +57,48 @@
 🙈 **El menú del administrador es más corto.** Solo tiene Panel, Cambiar contraseña y Cerrar sesión: no lleva «Mi perfil» ni «Editar mis datos», para que el email del administrador (que se crea desde el backend) no se pueda cambiar desde la web.
 
 💶 **Utilidades pequeñas y probadas.** <mark>formatearEuros</mark> (1.234,50 €) y <mark>mensajeDeError</mark> (el mensaje del servidor o uno por defecto) evitan repetir ese código en cada componente y tienen sus propios tests.
+
+## 🔑 Decisiones de seguridad y sesión
+
+🔑 **Sesión con JWT en <mark>sessionStorage</mark>.** El login devuelve un token que se guarda en <mark>sessionStorage</mark> (se borra al cerrar la pestaña) y se manda en cada petición. Si el servidor responde <mark>401</mark> con una sesión abierta (token caducado o cuenta bloqueada), el repositorio base borra la sesión y lleva al usuario al login. Antes se usaba Basic Auth, que enviaba la contraseña en cada petición.
+
+🛡️ **CAPTCHA como componente opcional.** <mark>CaptchaTurnstile</mark> solo se muestra si existe la variable <mark>VITE_TURNSTILE_SITE_KEY</mark>. Sin ella no sale nada y los formularios funcionan como siempre, así que en desarrollo y en los tests no hace falta ninguna clave. La clave del sitio es pública; el secreto vive solo en el backend.
+
+🔁 **Recuperar la contraseña sin revelar nada.** La pantalla «He olvidado mi contraseña» muestra siempre el mismo mensaje exista o no el correo, igual que el backend, y el enlace del correo es de un solo uso.
+
+💪 **Contraseña segura comprobada en el navegador.** <mark>validarPassword.js</mark> usa la misma regla que el backend y el formulario va enseñando qué falta, para que la persona no se entere de los requisitos solo cuando el servidor rechaza el registro.
+
+## 🗓️ Decisiones del calendario, la solicitud y el chat
+
+🧮 **La lógica de fechas y horas, en funciones puras.** Todo lo que calcula el calendario (qué color tiene un día, los huecos libres, los turnos de noche que acaban al día siguiente) está en <mark>utils/calendario.js</mark> y <mark>utils/turnos.js</mark>. Los componentes solo pintan. Es lo que más se rompe con una hora mal puesta, así que tiene muchos tests.
+
+📥 **Importar <mark>.ics</mark> en el navegador, con resumen.** El archivo se lee en el navegador y se manda al backend, que devuelve cuántos eventos entraron, cuántos estaban duplicados y cuántos se omitieron (repetidos, cancelados, marcados como libres o pasados). La persona ve ese resumen y no se queda con la duda de qué ha pasado.
+
+👨‍👩‍👧 **Hasta cinco personas por solicitud.** La solicitud permite añadir personas, cada una con su nombre, edad y grupo de edad (<mark>SelectorGrupos</mark>). Las funciones de <mark>personasSolicitud.js</mark> unen los nombres y resumen el grupo, y siguen funcionando con las solicitudes antiguas de una sola persona.
+
+💶 **Precio estimado antes de enviar.** <mark>estimacionImporte.js</mark> calcula en el navegador un precio orientativo (horas × tarifa, más el recargo por personas extra). Es solo una ayuda: el importe real lo calcula siempre el backend.
+
+💬 **Chat por consulta periódica.** El chat pregunta cada pocos segundos por los mensajes nuevos (<mark>?desde=</mark>), en vez de usar WebSockets. Es lo más sencillo y suficiente para este volumen. La barra de navegación enseña un contador de mensajes sin leer.
+
+📍 **El mapa se abre en un enlace.** La dirección de la solicitud abre un mapa externo (<mark>enlaceMapa.js</mark>), sin cargar ninguna librería de mapas.
+
+📏 **Búsqueda por distancia con ayuda del backend.** «Cuidadores cerca de mí» pide al backend las distancias (<mark>GET /cuidadores/cerca</mark>) y el navegador ordena la lista. Si no se encuentra el lugar, se avisa en lugar de ordenar con datos falsos.
+
+🖼️ **Las fotos se reducen en el navegador.** <mark>reducirImagen.js</mark> baja el tamaño de la foto antes de subirla, y el backend vuelve a comprobar el tamaño y el tipo real de imagen.
+
+## 🎨 Decisiones del diseño de cristal
+
+🪟 **Un fondo y una tarjeta compartidos por todas las pantallas.** Dos clases globales en <mark>base.css</mark> dan el mismo aspecto a toda la app: <mark>.pantalla</mark> (fondo animado de degradados coral y verde) y <mark>.tarjeta-cristal</mark> (tarjeta translúcida con desenfoque, franja de color arriba y un brillo verde que sigue al ratón). Antes cada vista tenía su fondo y sus tarjetas. Se hizo primero en Buscar y luego se extendió a todas las vistas.
+
+🎨 **Un color por estado.** Pendiente en coral, aceptada en verde, completada en azul y rechazada en gris apagado, y cada estado lleva además un icono (⏳ ✔ 🎉 ✕) para que no dependa solo del color. Así se distinguen las solicitudes a simple vista.
+
+🧊 **Las tarjetas con formularios no se levantan al pasar el ratón.** El efecto de levantarse y brillar queda bien en una lista, pero molesta mientras se escribe, así que en tarjetas con formularios, chat o texto largo se apaga.
+
+🪟 **Los diálogos van fuera del desenfoque.** Un elemento con <mark>backdrop-filter</mark> convierte en su «contenedor» a cualquier hijo con <mark>position: fixed</mark>, y el diálogo se quedaría encerrado en la tarjeta. Por eso las tarjetas que contienen una ventana (como la de «Ver detalles») no llevan desenfoque, y en las páginas legales la clase <mark>.pantalla</mark> va en un contenedor exterior.
+
+🐢 **Movimiento que se puede apagar.** Todas las animaciones respetan <mark>prefers-reduced-motion</mark> y los efectos de ratón solo se activan con ratón (<mark>@media (hover: hover)</mark>).
+
+🧪 **El diseño también se prueba.** Una serie de tests (<mark>src/tests/styles/</mark>) lee los archivos y comprueba que cada pantalla usa las clases y los colores previstos, para que un retoque no deshaga el diseño sin que nadie se dé cuenta.
 
 # 🔄 Metodología de trabajo
 
