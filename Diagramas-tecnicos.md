@@ -23,7 +23,12 @@ flowchart TD
         SolCui[SolicitudesCuidadorView]
         EditPerfil[EditarPerfilView]
         Cuenta[MiPerfil / EditarDatos / CambiarPassword]
-        Admin[AdminView + 13 componentes del panel]
+        Calendario[MiCalendarioView]
+        Chat[ChatView]
+        Sugerencias[EnviarSugerenciaView]
+        Recuperar[OlvidePassword / RestablecerPassword]
+        Pagos[PagosView]
+        Admin[AdminView + 16 componentes del panel]
     end
 
     subgraph STATE["🗂️ Estado global (Pinia)"]
@@ -39,6 +44,9 @@ flowchart TD
         PagoRepo[PagoRepository]
         ValoracionRepo[ValoracionRepository]
         AdminRepo[AdminRepository]
+        MensajeRepo[MensajeRepository]
+        BloqueRepo[BloqueOcupadoRepository]
+        SugerenciaRepo[SugerenciaRepository]
     end
 
     subgraph API["☁️ Backend API"]
@@ -67,6 +75,13 @@ flowchart TD
     Cuenta --> UsuarioRepo
     Admin --> AdminRepo
     Admin --> AuthStore
+    Calendario --> BloqueRepo
+    Calendario --> SolicitudRepo
+    Chat --> MensajeRepo
+    Chat --> SolicitudRepo
+    Sugerencias --> SugerenciaRepo
+    Recuperar --> AuthRepo
+    Pagos --> PagoRepo
 
     AuthRepo --> AuthStore
     AuthStore --> UI
@@ -79,15 +94,18 @@ flowchart TD
     PagoRepo --> Spring
     ValoracionRepo --> Spring
     AdminRepo --> Spring
+    MensajeRepo --> Spring
+    BloqueRepo --> Spring
+    SugerenciaRepo --> Spring
 
     classDef ui fill:#fff0eb,stroke:#e8734a,stroke-width:2px,color:#333;
     classDef state fill:#eaf4ff,stroke:#3a7bd5,stroke-width:2px,color:#333;
     classDef repo fill:#eafbea,stroke:#2ecc71,stroke-width:2px,color:#333;
     classDef api fill:#f5eaff,stroke:#8e44ad,stroke-width:2px,color:#333;
 
-    class Login,Register,Buscar,Perfil,Solicitar,SolFam,Checkout,Valorar,Historial,SolCui,EditPerfil,Cuenta,Admin ui;
+    class Login,Register,Buscar,Perfil,Solicitar,SolFam,Checkout,Valorar,Historial,SolCui,EditPerfil,Cuenta,Calendario,Chat,Sugerencias,Recuperar,Pagos,Admin ui;
     class AuthStore state;
-    class AuthRepo,RoleRepo,UsuarioRepo,CuidadorRepo,SolicitudRepo,PagoRepo,ValoracionRepo,AdminRepo repo;
+    class AuthRepo,RoleRepo,UsuarioRepo,CuidadorRepo,SolicitudRepo,PagoRepo,ValoracionRepo,AdminRepo,MensajeRepo,BloqueRepo,SugerenciaRepo repo;
     class Spring api;
 ```
 
@@ -103,6 +121,8 @@ flowchart LR
     Landing --> Login[LoginView]
     Landing --> Register[RegisterView]
     Login -- "no tiene cuenta" --> Register
+    Login -- "olvidó la contraseña" --> Recuperar[OlvidePassword y RestablecerPassword]
+    Recuperar --> Login
     Register --> Login
     Login -- "autenticado" --> Nav[NavBar]
     Login -- "administrador" --> Admin[AdminView /admin]
@@ -111,6 +131,11 @@ flowchart LR
     Nav -- "Familia" --> SolFam[SolicitudesFamiliaView]
     Nav -- "Cuidador" --> SolCui[SolicitudesCuidadorView]
     Nav -- "Cuidador" --> EditPerfil[EditarPerfilView]
+    Nav -- "Cuidador" --> Calendario[MiCalendarioView]
+    Nav -- "Familia" --> Pagos[PagosView]
+    Nav --> Sugerencias[EnviarSugerenciaView]
+    SolFam -- "chat" --> Chat[ChatView]
+    SolCui -- "chat" --> Chat
     Nav --> Historial[HistorialView]
     Nav --> Cuenta[MiPerfil y datos de la cuenta]
 
@@ -128,9 +153,9 @@ flowchart LR
     classDef nav fill:#eaf4ff,stroke:#3a7bd5,stroke-width:2px;
     classDef view fill:#eafbea,stroke:#2ecc71,stroke-width:2px;
 
-    class Start,Landing,Login,Register entry;
+    class Start,Landing,Login,Register,Recuperar entry;
     class Nav nav;
-    class Buscar,SolFam,SolCui,EditPerfil,Historial,Cuenta,Perfil,Solicitar,Confirm,Checkout,Valorar,Admin view;
+    class Buscar,SolFam,SolCui,EditPerfil,Historial,Cuenta,Perfil,Solicitar,Confirm,Checkout,Valorar,Calendario,Pagos,Sugerencias,Chat,Admin view;
 ```
 
 ## Casos de uso
@@ -148,9 +173,11 @@ flowchart LR
         U4([Filtrar cuidadores])
         U5([Ver perfil de un cuidador])
         U6([Ver reseñas del cuidador])
-        U7([Consultar aviso legal y privacidad])
+        U7([Consultar aviso legal, privacidad y términos])
+        U8([Recuperar la contraseña por correo])
     end
     V --- U1
+    V --- U8
     V --- U2
     V --- U3
     V --- U5
@@ -180,6 +207,9 @@ flowchart LR
         U12([Editar mis datos de contacto])
         U13([Cambiar contraseña])
         U14([Ver el aviso de solicitudes completadas sin pagar])
+        U15([Chatear con el cuidador de una solicitud])
+        U16([Buscar cuidadores por distancia])
+        U17([Enviar una sugerencia])
     end
     F --- U1
     F --- U2
@@ -191,6 +221,9 @@ flowchart LR
     F --- U12
     F --- U13
     F --- U14
+    F --- U15
+    F --- U17
+    U16 -.->|extend| U3
     U3 -.->|include| U4
     U5 -.->|include| U6
     U7 -.->|include| U5
@@ -216,6 +249,10 @@ flowchart LR
         U9([Cambiar contraseña])
         U10([Marcar servicio como completado])
         U11([Ver el aviso de solicitudes pendientes])
+        U12([Llevar mi calendario de tiempo ocupado])
+        U13([Importar un calendario .ics])
+        U14([Chatear con la familia de una solicitud])
+        U15([Enviar una sugerencia])
     end
     C --- U1
     C --- U2
@@ -225,6 +262,10 @@ flowchart LR
     C --- U8
     C --- U9
     C --- U11
+    C --- U12
+    C --- U14
+    C --- U15
+    U13 -.->|extend| U12
     U3 -.->|include| U4
     U6 -.->|extend| U5
     U10 -.->|extend| U5
@@ -247,6 +288,8 @@ flowchart LR
         U8([Ver los usuarios])
         U9([Bloquear o desbloquear una cuenta])
         U10([Ver las solicitudes y filtrarlas por estado])
+        U11([Analizar los pagos])
+        U12([Leer las sugerencias de los usuarios])
     end
     A --- U1
     A --- U2
@@ -256,6 +299,8 @@ flowchart LR
     A --- U6
     A --- U8
     A --- U10
+    A --- U11
+    A --- U12
     U7 -.->|extend| U6
     U9 -.->|extend| U8
 ```
@@ -284,13 +329,13 @@ sequenceDiagram
     S-->>C: UsuarioDTOResponse
     C-->>F: 201 Created
     U->>F: Inicia sesión
-    F->>C: GET /api/v1/login (cabecera Basic Auth)
+    F->>C: POST /api/v1/login {email, password, captchaToken}
     alt Contraseña incorrecta o cuenta bloqueada
         C-->>F: 401 Unauthorized
         F->>F: Muestra "Email o contraseña incorrectos, o tu cuenta está bloqueada."
     else Credenciales válidas y cuenta activa
-        C-->>F: 200 OK {id, email, rol}
-        F->>F: Pinia guarda la sesión en sessionStorage
+        C-->>F: 200 OK {id, username, roles, token JWT}
+        F->>F: Pinia guarda la sesión y el token en sessionStorage
     end
 ```
 
@@ -310,7 +355,7 @@ sequenceDiagram
     F->>A: GET /api/v1/cuidadores/{id}
     A-->>F: Datos del perfil
     Fam->>F: Rellena fechas, dirección y necesidades, y lo envía
-    F->>A: POST /api/v1/solicitudes (Basic Auth, rol FAMILIA)
+    F->>A: POST /api/v1/solicitudes (Bearer token, rol FAMILIA)
     A->>S: storeEntity(dto)
     S->>D: INSERT solicitudes (estado PENDIENTE)
     A-->>F: 201 Created
@@ -389,22 +434,22 @@ sequenceDiagram
 
 ## Diagrama Entidad-Relación
 
+Son las entidades del backend, que es lo que guarda la API que consume este frontend.
+
 ```mermaid
 erDiagram
-    SOLICITUD ||--o| PAGO : solicitud
     USUARIO ||--o| PERFILCUIDADOR : usuario
+    SOLICITUD ||--o{ MENSAJE : solicitud
+    USUARIO ||--o{ MENSAJE : emisor
+    USUARIO ||--o{ PASSWORDRESETTOKEN : usuario
+    SOLICITUD ||--o| PAGO : solicitud
+    SOLICITUD ||--o| VALORACION : solicitud
+    PERFILCUIDADOR ||--o{ BLOQUEOCUPADO : cuidador
     USUARIO ||--o{ SOLICITUD : familia
     PERFILCUIDADOR ||--o{ SOLICITUD : cuidador
+    USUARIO ||--o{ SUGERENCIA : usuario
     USUARIO }o--o{ ROLE : roles
-    SOLICITUD ||--o| VALORACION : solicitud
 
-    PAGO {
-        Long id PK
-        BigDecimal importe
-        String estado
-        LocalDate fecha
-        Long solicitud_id FK
-    }
     PERFILCUIDADOR {
         Long id PK
         String especialidad
@@ -419,10 +464,50 @@ erDiagram
         String servicios
         String sexo
         String ciudad
+        String gruposEdad
+        String titulaciones
+        String otrasTitulaciones
+        Integer recargoPersonaExtra
+    }
+    MENSAJE {
+        Long id PK
+        Long solicitud_id FK
+        Long emisor_id FK
+        String texto
+        LocalDateTime fecha
+        boolean leido
+    }
+    PASSWORDRESETTOKEN {
+        Long id PK
+        String tokenHash
+        Long usuario_id FK
+        LocalDateTime expiraEn
+    }
+    PAGO {
+        Long id PK
+        BigDecimal importe
+        String estado
+        LocalDate fecha
+        Long solicitud_id FK
+    }
+    VALORACION {
+        Long id PK
+        String comentario
+        Integer puntuacion
+        LocalDate fecha
+        Long solicitud_id FK
     }
     ROLE {
         Long id PK
         String name
+    }
+    BLOQUEOCUPADO {
+        Long id PK
+        Long cuidador_id FK
+        LocalDate fecha
+        LocalTime horaInicio
+        LocalTime horaFin
+        String motivo
     }
     SOLICITUD {
         Long id PK
@@ -439,6 +524,16 @@ erDiagram
         String direccion
         LocalDateTime fechaCreacion
         LocalDateTime fechaAceptacion
+        GrupoEdad grupoEdad
+        LocalTime horaInicio
+        LocalTime horaFin
+        List<PersonaCuidada> personas
+    }
+    SUGERENCIA {
+        Long id PK
+        String texto
+        LocalDateTime fecha
+        Long usuario_id FK
     }
     USUARIO {
         Long id PK
@@ -448,26 +543,12 @@ erDiagram
         String password
         boolean activo
     }
-    VALORACION {
-        Long id PK
-        String comentario
-        Integer puntuacion
-        LocalDate fecha
-        Long solicitud_id FK
-    }
 ```
 
 ## Diagrama de clases
 
 ```mermaid
 classDiagram
-    class PagoEntity {
-        -Long id
-        -BigDecimal importe
-        -EstadoPago estado
-        -LocalDate fecha
-        -SolicitudEntity solicitud
-    }
     class PerfilCuidadorEntity {
         -Long id
         -String especialidad
@@ -482,11 +563,51 @@ classDiagram
         -String servicios
         -String sexo
         -String ciudad
+        -String gruposEdad
+        -String titulaciones
+        -String otrasTitulaciones
+        -Integer recargoPersonaExtra
+    }
+    class MensajeEntity {
+        -Long id
+        -SolicitudEntity solicitud
+        -UsuarioEntity emisor
+        -String texto
+        -LocalDateTime fecha
+        -boolean leido
+    }
+    class PasswordResetTokenEntity {
+        -Long id
+        -String tokenHash
+        -UsuarioEntity usuario
+        -LocalDateTime expiraEn
+    }
+    class PagoEntity {
+        -Long id
+        -BigDecimal importe
+        -EstadoPago estado
+        -LocalDate fecha
+        -SolicitudEntity solicitud
+    }
+    class ValoracionEntity {
+        -Long id
+        -String comentario
+        -Integer puntuacion
+        -LocalDate fecha
+        -SolicitudEntity solicitud
     }
     class RoleEntity {
         -Long id
         -String name
         -Set~UsuarioEntity~ users
+    }
+    class BloqueOcupadoEntity {
+        -Long id
+        -PerfilCuidadorEntity cuidador
+        -LocalDate fecha
+        -LocalTime horaInicio
+        -LocalTime horaFin
+        -String motivo
     }
     class SolicitudEntity {
         -Long id
@@ -503,6 +624,16 @@ classDiagram
         -String direccion
         -LocalDateTime fechaCreacion
         -LocalDateTime fechaAceptacion
+        -GrupoEdad grupoEdad
+        -LocalTime horaInicio
+        -LocalTime horaFin
+        -List~PersonaCuidada~ personas
+    }
+    class SugerenciaEntity {
+        -Long id
+        -String texto
+        -LocalDateTime fecha
+        -UsuarioEntity usuario
     }
     class UsuarioEntity {
         -Long id
@@ -510,15 +641,8 @@ classDiagram
         -String email
         -String telefono
         -String password
-        -boolean activo
         -Set~RoleEntity~ roles
-    }
-    class ValoracionEntity {
-        -Long id
-        -String comentario
-        -Integer puntuacion
-        -LocalDate fecha
-        -SolicitudEntity solicitud
+        -boolean activo
     }
     class EstadoPago {
         <<enumeration>>
@@ -532,16 +656,27 @@ classDiagram
         ACEPTADA
         RECHAZADA
         COMPLETADA
+        public boolean puedePasarA(EstadoSolicitud nuevoEstado) {
+        return switch (this) {
+            case PENDIENTE -> nuevoEstado == ACEPTADA || nuevoEstado == RECHAZADA
+        case ACEPTADA -> nuevoEstado == COMPLETADA
+        case RECHAZADA
+        COMPLETADA -> false
     }
 
+    UsuarioEntity "1" -- "0..1" PerfilCuidadorEntity : usuario
+    SolicitudEntity "1" -- "0..*" MensajeEntity : solicitud
+    UsuarioEntity "1" -- "0..*" MensajeEntity : emisor
+    UsuarioEntity "1" -- "0..*" PasswordResetTokenEntity : usuario
     PagoEntity --> EstadoPago
     SolicitudEntity "1" -- "0..1" PagoEntity : solicitud
-    UsuarioEntity "1" -- "0..1" PerfilCuidadorEntity : usuario
+    SolicitudEntity "1" -- "0..1" ValoracionEntity : solicitud
+    PerfilCuidadorEntity "1" -- "0..*" BloqueOcupadoEntity : cuidador
     SolicitudEntity --> EstadoSolicitud
     UsuarioEntity "1" -- "0..*" SolicitudEntity : familia
     PerfilCuidadorEntity "1" -- "0..*" SolicitudEntity : cuidador
+    UsuarioEntity "1" -- "0..*" SugerenciaEntity : usuario
     UsuarioEntity "0..*" -- "0..*" RoleEntity : roles
-    SolicitudEntity "1" -- "0..1" ValoracionEntity : solicitud
 ```
 
 ---
