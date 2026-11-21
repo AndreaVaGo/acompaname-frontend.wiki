@@ -76,6 +76,12 @@ Capturas de la aplicación con el diseño final (las genera el propio test e2e d
 |---|---|---|
 | ![admin-resumen](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-08-admin-resumen.png?raw=true) | ![admin-usuarios](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-09-admin-usuarios.png?raw=true) | ![admin-solicitudes](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/e2e-10-admin-solicitudes.png?raw=true) |
 
+| <ins>Mi calendario (persona cuidadora)</ins> |
+|---|
+| ![mi-calendario](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/mi-calendario.png?raw=true) |
+
+En **Mi calendario** (`/mi-calendario`, solo para el rol cuidador) cada día del mes lleva su color: verde si está libre, azul claro con una barra si tiene algo apuntado y azul fuerte si el día está completo (8 horas o más ocupadas). Debajo se ve el día elegido con su línea de horas, los servicios aceptados y el botón para añadir un rato ocupado.
+
 # 📸 Screenshots
 
 Capturas de la aplicación en funcionamiento (vista de escritorio, salvo las que indican «móvil»).
