@@ -2,7 +2,7 @@
 
 # ✅ Tests
 
-El proyecto tiene **1.668 tests unitarios** en 156 archivos (Vitest + Vue Test Utils) y **31 tests e2e** (Playwright). Los unitarios mockean el repositorio correspondiente (<mark>vi.spyOn(Repository.prototype, "metodo")</mark>) para no depender de que el backend esté levantado. Los repositorios tienen además sus propios tests, que simulan <mark>fetch</mark> y comprueban la ruta, el método y los errores de cada llamada.
+El proyecto tiene **1.775 tests unitarios** en 172 archivos (Vitest + Vue Test Utils) y **31 tests e2e** (Playwright). Los unitarios mockean el repositorio correspondiente (<mark>vi.spyOn(Repository.prototype, "metodo")</mark>) para no depender de que el backend esté levantado. Los repositorios tienen además sus propios tests, que simulan <mark>fetch</mark> y comprueban la ruta, el método y los errores de cada llamada.
 
 ## Tests unitarios
 
@@ -41,7 +41,7 @@ La cobertura se mide con <mark>@vitest/coverage-v8</mark>. Se genera el informe 
 npm run test:coverage
 ```
 
-Resultado actual (1.668 tests, todos en verde): **98,15 % de sentencias**, **96,89 % de ramas**, **97,34 % de funciones** y **98,21 % de líneas**, por encima del 70 % mínimo que se pedía.
+Resultado actual (1.775 tests, todos en verde): **98,27 % de sentencias**, **97,13 % de ramas**, **97,39 % de funciones** y **98,33 % de líneas**, por encima del 70 % mínimo que se pedía.
 
 ![Cobertura de los tests del frontend](https://github.com/AndreaVaGo/acompaname-frontend/blob/main/docs/screenshots/cobertura-frontend.png?raw=true)
 
