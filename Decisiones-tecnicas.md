@@ -74,6 +74,8 @@
 
 📥 **Importar <mark>.ics</mark> en el navegador, con resumen.** El archivo se lee en el navegador y se manda al backend, que devuelve cuántos eventos entraron, cuántos estaban duplicados y cuántos se omitieron (repetidos, cancelados, marcados como libres o pasados). La persona ve ese resumen y no se queda con la duda de qué ha pasado.
 
+🔄 **Sincronizar con otro calendario, en un solo sentido.** La dirección secreta <mark>.ics</mark> es de solo lectura, así que la app lee el calendario de Google, Outlook o iCloud pero nunca escribe en él. Se eligió así para no pedir acceso a la cuenta de la persona (OAuth, que además exigiría la verificación de la app por Google y una política de privacidad). Lo que se apunta en la app no aparece en el calendario externo, y un bloque sincronizado que se borra aquí vuelve en la siguiente lectura mientras la cita siga allí. La pantalla lee sola al abrirse si hace más de 5 minutos de la última lectura, y el servidor lo hace cada 15 minutos.
+
 👨‍👩‍👧 **Hasta cinco personas por solicitud.** La solicitud permite añadir personas, cada una con su nombre, edad y grupo de edad (<mark>SelectorGrupos</mark>). Las funciones de <mark>personasSolicitud.js</mark> unen los nombres y resumen el grupo, y siguen funcionando con las solicitudes antiguas de una sola persona.
 
 💶 **Precio estimado antes de enviar.** <mark>estimacionImporte.js</mark> calcula en el navegador un precio orientativo (horas × tarifa, más el recargo por personas extra). Es solo una ayuda: el importe real lo calcula siempre el backend.
