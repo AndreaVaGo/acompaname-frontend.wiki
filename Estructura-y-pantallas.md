@@ -104,6 +104,7 @@ Los servicios aceptados también cuentan como tiempo ocupado. Debajo del calenda
 - ⏱️ **Turnos rápidos:** un botón para Mañana (07:00–15:00), Tarde (15:00–23:00) y Noche (23:00–07:00). Las horas se pueden cambiar después. Un turno que acaba antes de empezar es un turno de noche y continúa al día siguiente.
 - 🔁 **Repetir** un bloque en los días de la semana que elija (de lunes a viernes, todos los días o cualquier combinación) hasta una fecha, con un máximo de 183 días (unos seis meses). La app dice cuántos bloques se añadieron y cuántos ya existían.
 - 📥 **Importar un calendario <mark>.ics</mark>** (Google Calendar, Outlook, Apple Calendar…). Se dejan fuera los eventos repetidos, cancelados, marcados como libres o que ya han pasado, y un resumen dice cuántos se importaron, cuántos estaban duplicados y cuántos se omitieron.
+- 🔄 **Sincronizar con otro calendario** (Google, Outlook o iCloud): se pega una vez la dirección secreta <mark>.ics</mark> y los ratos ocupados se mantienen al día solos (al abrir la pantalla y cada 15 minutos; también hay un botón «Sincronizar ahora»). **Es de un solo sentido:** solo se lee el calendario externo, la dirección es de solo lectura, así que lo que se apunta en la app no aparece fuera. Solo se leen fechas y horas, nunca los títulos. Se puede desvincular cuando se quiera, y se quitan los bloques que venían de él pero no los apuntados a mano.
 - 🗑️ Borrar un bloque en cualquier momento.
 - 🕒 La línea del tiempo del día muestra los **huecos libres** entre bloques.
 
