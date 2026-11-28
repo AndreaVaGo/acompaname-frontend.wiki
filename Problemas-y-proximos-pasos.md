@@ -24,7 +24,7 @@
 - 🖼️ Guardar las fotos de perfil como archivos en un almacenamiento externo
 - 📲 Convertir la app en una PWA
 - 🔐 Verificación en dos pasos
-- 🔄 Sincronizar el calendario del cuidador con el de Google o Outlook, en vez de importar archivos
+- 🔄 Sincronización del calendario en el otro sentido: hoy solo se lee el calendario externo (la dirección <mark>.ics</mark> es de solo lectura). Habría que ofrecer un enlace <mark>.ics</mark> de salida o conectar con las API de los proveedores
 - 📅 Guardar la fecha de cobro de cada pago para poder analizar cuánto tarda en pagarse
 - 🎞️ Revisar las animaciones con personas usuarias reales
 
