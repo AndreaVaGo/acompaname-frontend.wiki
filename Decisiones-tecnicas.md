@@ -74,6 +74,8 @@
 
 ✅ **Consentimiento explícito en la solicitud.** Para enviar una solicitud hay que marcar una casilla que nunca viene marcada de inicio, con enlace a la Privacidad en una pestaña nueva (así no se pierde lo escrito). <mark>validarSolicitud</mark> comprueba la casilla y el formulario manda <mark>consentimiento: true</mark>. Se quitó el cuadro de texto libre «Información sobre la persona cuidada» para no recoger datos de salud sin necesidad; quedan solo las casillas de necesidades.
 
+✅ **Datos mínimos de la persona cuidada.** El formulario de solicitud pide solo el nombre de pila (sin apellidos), «planta y habitación» en un hospital (sin el servicio o área, que ya revela información de salud) y las necesidades como «Ayuda que necesita (opcional)», con un aviso de que no hace falta indicar enfermedades ni diagnósticos. Al eliminar la cuenta de una familia, el back borra además esos datos de sus solicitudes (ver Privacidad, sección 7). Pendiente opcional: redactar como tareas las opciones del catálogo más cercanas a un diagnóstico («Deterioro cognitivo», «Cuidados paliativos»); el catálogo es compartido con el perfil de la persona cuidadora.
+
 ## 🗓️ Decisiones del calendario, la solicitud y el chat
 
 🧮 **La lógica de fechas y horas, en funciones puras.** Todo lo que calcula el calendario (qué color tiene un día, los huecos libres, los turnos de noche que acaban al día siguiente) está en <mark>utils/calendario.js</mark> y <mark>utils/turnos.js</mark>. Los componentes solo pintan. Es lo que más se rompe con una hora mal puesta, así que tiene muchos tests.
