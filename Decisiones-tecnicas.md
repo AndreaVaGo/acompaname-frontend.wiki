@@ -76,6 +76,8 @@
 
 ✅ **Datos mínimos de la persona cuidada.** El formulario de solicitud pide solo el nombre de pila (sin apellidos), «planta y habitación» en un hospital (sin el servicio o área, que ya revela información de salud) y las necesidades como «Ayuda que necesita (opcional)», con un aviso de que no hace falta indicar enfermedades ni diagnósticos. Al eliminar la cuenta de una familia, el back borra además esos datos de sus solicitudes (ver Privacidad, sección 7). Pendiente opcional: redactar como tareas las opciones del catálogo más cercanas a un diagnóstico («Deterioro cognitivo», «Cuidados paliativos»); el catálogo es compartido con el perfil de la persona cuidadora.
 
+✅ **Avisos en el texto libre.** El chat y el comentario de las valoraciones son texto libre y no se pueden filtrar, así que se avisa donde se escribe: en el chat, de que no se compartan diagnósticos, informes ni datos bancarios; en Valorar, de que el comentario es público y no lleva datos de salud ni nombres de otras personas. La Privacidad lo explica, nombra a Google Maps como tercero del enlace «Ver en el mapa» (solo recibe la dirección cuando se pulsa) y adelanta que, cuando haya servidor, correo o pagos reales, se nombrarán esos proveedores.
+
 ## 🗓️ Decisiones del calendario, la solicitud y el chat
 
 🧮 **La lógica de fechas y horas, en funciones puras.** Todo lo que calcula el calendario (qué color tiene un día, los huecos libres, los turnos de noche que acaban al día siguiente) está en <mark>utils/calendario.js</mark> y <mark>utils/turnos.js</mark>. Los componentes solo pintan. Es lo que más se rompe con una hora mal puesta, así que tiene muchos tests.
