@@ -68,6 +68,12 @@
 
 💪 **Contraseña segura comprobada en el navegador.** <mark>validarPassword.js</mark> usa la misma regla que el backend y el formulario va enseñando qué falta, para que la persona no se entere de los requisitos solo cuando el servidor rechaza el registro.
 
+🚪 **Cerrar sesiones y descargar mis datos, en Cambiar contraseña.** La pantalla <mark>CambiarPasswordView</mark> tiene dos tarjetas: «Tus datos», que descarga el JSON de <mark>GET /usuarios/{id}/mis-datos</mark>, y «Tus sesiones abiertas», que pide confirmación y llama a <mark>POST /usuarios/{id}/cerrar-sesiones</mark>. Después de cerrar todas las sesiones, la persona vuelve al login.
+
+⚖️ **Textos legales de una intermediaria.** Los Términos, el Aviso legal y la Privacidad dicen que Acompáñame conecta a familias y personas cuidadoras, que estas son profesionales independientes y que la app no es un servicio sanitario ni de urgencias. El porcentaje de la tarifa de servicio vive en un solo sitio (<mark>utils/tarifaDeServicio.js</mark>) y los Términos lo enseñan con un ejemplo calculado con <mark>formatearEuros</mark>. Mientras no haya cobro real, es una propuesta y no se cobra nada.
+
+✅ **Consentimiento explícito en la solicitud.** Para enviar una solicitud hay que marcar una casilla que nunca viene marcada de inicio, con enlace a la Privacidad en una pestaña nueva (así no se pierde lo escrito). <mark>validarSolicitud</mark> comprueba la casilla y el formulario manda <mark>consentimiento: true</mark>. Se quitó el cuadro de texto libre «Información sobre la persona cuidada» para no recoger datos de salud sin necesidad; quedan solo las casillas de necesidades.
+
 ## 🗓️ Decisiones del calendario, la solicitud y el chat
 
 🧮 **La lógica de fechas y horas, en funciones puras.** Todo lo que calcula el calendario (qué color tiene un día, los huecos libres, los turnos de noche que acaban al día siguiente) está en <mark>utils/calendario.js</mark> y <mark>utils/turnos.js</mark>. Los componentes solo pintan. Es lo que más se rompe con una hora mal puesta, así que tiene muchos tests.
